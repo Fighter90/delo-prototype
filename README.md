@@ -2,4 +2,4 @@
 
 Интерактивный прототип v4. Курсовой проект НИУ ВШЭ, 2026. Все данные вымышленные.
 
-Сайт: https://fighter90.github.io/delo-prototype/
+Сайт: https://sergey-cv.com/delo-prototype/
