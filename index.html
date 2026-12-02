@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Дело» — помощник для документов и сроков · прототип v4 · НИУ ВШЭ</title>
+<meta name="description" content="Интерактивный прототип помощника для документов и сроков. Курсовой проект НИУ ВШЭ, 2026. Все данные вымышленные.">
+<style>
+:root{--bg:#f4f6f4;--paper:#fff;--ink:#121a15;--muted:#5d6b62;--line:#dfe6e1;--g:#21a038;--g2:#107f2a;--gs:#e4f4e8;--amber:#b86a12;--amber-s:#fff2df;--red:#c23a2e;--blue:#2457c5;
+--p-bg:#0d1210;--p-card:#1a211d;--p-card2:#252d28;--p-ink:#f1f5f2;--p-muted:#8c9a92;--p-line:#2d3730;--p-gs:#17301d;--p-warn:#e3a553;--p-ok:#4cd36a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--g2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(244,246,244,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#21a038,#0b6b22);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
+nav.top a:hover{color:var(--ink)}
+nav.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font:600 15px/1 inherit;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn.pri{background:var(--g);color:#fff;box-shadow:0 6px 18px rgba(33,160,56,.28)}
+.btn.pri:hover{background:var(--g2);transform:translateY(-1px)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sec:hover{border-color:#b9c6bd}
+header.hero{padding:72px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--g2);background:var(--gs);border-radius:99px;padding:6px 12px}
+h1{font-size:52px;line-height:1.05;letter-spacing:-.03em;margin:18px 0 18px}
+h1 em{font-style:normal;color:var(--g)}
+.lead{font-size:19px;color:var(--muted);max-width:620px}
+.hero .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;opacity:0;transform:translateY(12px);animation:up .6s forwards}
+.stat:nth-child(2){animation-delay:.1s}.stat:nth-child(3){animation-delay:.2s}.stat:nth-child(4){animation-delay:.3s}
+@keyframes up{to{opacity:1;transform:none}}
+.stat b{display:block;font-size:34px;letter-spacing:-.02em;color:var(--g2)}
+.stat span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section h2{font-size:34px;letter-spacing:-.02em;margin:0 0 8px}
+section .sub{color:var(--muted);margin:0 0 30px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:6px 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.tag{display:inline-block;font:700 11px/1 inherit;letter-spacing:.04em;padding:5px 8px;border-radius:7px;background:var(--gs);color:var(--g2)}
+.tag.no{background:#f6e3e1;color:var(--red)}.tag.part{background:var(--amber-s);color:var(--amber)}
+.bar{height:8px;border-radius:9px;background:#e8ede9;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--g);border-radius:9px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--w)}
+table.h{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14.5px}
+table.h th,table.h td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.h th{background:#f8faf8;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table.h tr:last-child td{border-bottom:0}
+table.h td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* ---------- prototype stage ---------- */
+#proto{background:linear-gradient(180deg,#eaf3ec,#f4f6f4)}
+.stage{display:grid;grid-template-columns:280px 400px 1fr;gap:28px;align-items:start}
+.scen{display:flex;flex-direction:column;gap:8px;position:sticky;top:80px}
+.scen button{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;display:flex;gap:10px;align-items:flex-start;transition:border-color .15s,box-shadow .15s}
+.scen button:hover{border-color:#a8c7b0}
+.scen button[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 0 3px rgba(33,160,56,.15)}
+.scen button b{display:block;font-size:14.5px}
+.scen button small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}
+.scen .num{flex:none;width:24px;height:24px;border-radius:8px;background:var(--gs);color:var(--g2);display:grid;place-items:center;font:700 12px/1 inherit;margin-top:1px}
+.scen .reset{justify-content:center;color:var(--muted);font-size:13px;background:transparent;border-style:dashed}
+.why{position:sticky;top:80px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.why h3{margin:6px 0 6px;font-size:18px}
+.why p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.why .ev{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;font-size:13.5px}
+.why .ev div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.why .ev b{color:var(--g2);font-variant-numeric:tabular-nums}
+.why .q{margin-top:12px;padding:10px 12px;background:#f5f8f6;border-left:3px solid var(--g);border-radius:8px;font-size:13.5px;color:#304036}
+/* phone */
+.phone{width:390px;height:800px;border-radius:52px;background:#050806;padding:12px;box-shadow:0 30px 80px rgba(9,40,18,.25),0 0 0 1px #2a332d inset;position:relative}
+.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--p-bg);color:var(--p-ink);font-size:15px}
+.sbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font:600 14px/1 inherit;color:var(--p-ink);position:relative;z-index:3}
+.sbar .isl{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:110px;height:30px;background:#000;border-radius:20px}
+.sbar .net{display:flex;gap:6px;align-items:center;cursor:pointer}
+.sbar .net .off{color:var(--p-warn)}
+.view{position:absolute;inset:44px 0 0 0;display:flex;flex-direction:column;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.scroll{flex:1;overflow:auto;padding:6px 18px 18px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.ph-h{display:flex;align-items:center;gap:10px;padding:8px 18px 10px}
+.ph-h h4{margin:0;font-size:22px;letter-spacing:-.01em;flex:1}
+.ph-h .back{all:unset;cursor:pointer;width:34px;height:34px;border-radius:11px;background:var(--p-card);display:grid;place-items:center;font-size:18px}
+.ava{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#21a038,#0b6b22);display:grid;place-items:center;font-weight:700}
+.p-search{display:flex;gap:10px;align-items:center;background:var(--p-card);border:1px solid var(--p-line);border-radius:16px;padding:12px 14px;color:var(--p-muted);cursor:text}
+.p-search input{all:unset;flex:1;color:var(--p-ink)}
+.p-sec{margin:18px 0 8px;font:700 12px/1 inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--p-muted)}
+.dl{background:var(--p-card);border:1px solid var(--p-line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;margin-bottom:8px;cursor:pointer}
+.dl .d{width:46px;flex:none;text-align:center;background:var(--p-card2);border-radius:12px;padding:6px 0;font:700 18px/1 inherit}
+.dl .d small{display:block;font:600 10px/1.4 inherit;color:var(--p-muted);text-transform:uppercase}
+.dl.hot .d{background:#3a2a10;color:var(--p-warn)}
+.dl b{display:block;font-size:14.5px}
+.dl span{font-size:12.5px;color:var(--p-muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fold{background:var(--p-card);border:1px solid var(--p-line);border-radius:16px;padding:12px;cursor:pointer}
+.fold .ic{font-size:20px}
+.fold b{display:block;font-size:14px;margin-top:6px}
+.fold span{font-size:12px;color:var(--p-muted)}
+.tabbar{display:flex;justify-content:space-around;border-top:1px solid var(--p-line);background:#0f1512;padding:8px 6px 20px}
+.tabbar button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--p-muted);width:70px}
+.tabbar button .i{font-size:19px;line-height:1}
+.tabbar button.on{color:var(--p-ok)}
+.pbtn{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;width:100%;padding:14px;border-radius:16px;font-weight:700;background:#21a038;color:#fff}
+.pbtn.w{background:#fff;color:#111}
+.pbtn.g{background:var(--p-card2);color:var(--p-ink)}
+.pbtn.r{background:#3a1814;color:#ff8b7d}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.doc{background:var(--p-card);border:1px solid var(--p-line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;margin-bottom:8px;cursor:pointer}
+.doc .fi{width:38px;height:44px;flex:none;border-radius:9px;background:var(--p-card2);display:grid;place-items:center;font-size:18px;position:relative}
+.doc .fi .off{position:absolute;right:-5px;bottom:-5px;background:var(--p-ok);color:#05210c;font-size:9px;font-weight:800;border-radius:6px;padding:2px 4px}
+.doc b{display:block;font-size:14px}
+.doc span{font-size:12px;color:var(--p-muted)}
+.doc.dis{opacity:.38}
+.doc mark{background:#2c5a36;color:#dfffe6;border-radius:4px;padding:0 2px}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:10;display:flex;align-items:flex-end;animation:fo .2s}
+@keyframes fo{from{opacity:0}}
+.sheet{width:100%;background:var(--p-card);border-radius:26px 26px 0 0;padding:10px 18px 26px;animation:sl .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes sl{from{transform:translateY(100%)}}
+.sheet .grab{width:42px;height:5px;border-radius:5px;background:var(--p-line);margin:0 auto 12px}
+.sheet h5{margin:2px 0 6px;font-size:18px}
+.sheet p{margin:0 0 12px;color:var(--p-muted);font-size:14px}
+.found{background:var(--p-gs);border:1px solid #275b33;border-radius:16px;padding:12px 14px;margin:10px 0}
+.found .q{font-size:12.5px;color:#a9d8b4;margin-top:4px}
+.chipz{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{all:unset;cursor:pointer;font-size:13px;padding:7px 11px;border-radius:99px;background:var(--p-card2);border:1px solid var(--p-line)}
+.chip.on{background:#21a038;border-color:#21a038;color:#fff}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;z-index:30;background:#f1f5f2;color:#0d1210;border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:up .25s}
+.sw{position:relative;width:46px;height:28px;flex:none;border-radius:20px;background:var(--p-card2);cursor:pointer;transition:background .2s;border:1px solid var(--p-line)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#cfd8d2;transition:transform .2s}
+.sw.on{background:#21a038;border-color:#21a038}.sw.on::after{transform:translateX(18px);background:#fff}
+.set{display:flex;gap:12px;align-items:center;background:var(--p-card);border:1px solid var(--p-line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.set div{flex:1}.set b{display:block;font-size:14px}.set span{font-size:12px;color:var(--p-muted)}
+.note{font-size:12.5px;color:var(--p-muted);background:var(--p-card2);border-radius:12px;padding:10px 12px;margin:8px 0}
+/* messenger */
+.msg-h{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid #1f2a24;background:#111915}
+.msg-h .ava{background:linear-gradient(135deg,#4d6cf0,#2a3fa8)}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(circle at 20% 10%,#14201a,#0d1210)}
+.bub{max-width:80%;padding:9px 12px;border-radius:18px;background:var(--p-card2);font-size:14px}
+.bub.me{align-self:flex-end;background:#1f3d27}
+.bub.file{display:flex;gap:10px;align-items:center;cursor:pointer;border:1px solid #35553f;box-shadow:0 0 0 0 rgba(76,211,106,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(76,211,106,0)}100%{box-shadow:0 0 0 0 rgba(76,211,106,0)}}
+.bub.file .fi{width:36px;height:42px;border-radius:8px;background:#c23a2e;display:grid;place-items:center;font:800 10px/1 inherit;color:#fff}
+.hint{font-size:12px;color:var(--p-ok);text-align:center;margin-top:4px}
+.share-row{display:flex;gap:14px;overflow:auto;padding:4px 0 12px}
+.share-row .ap{flex:none;width:64px;text-align:center;font-size:11.5px;color:var(--p-muted);cursor:pointer}
+.share-row .ap i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:16px;background:var(--p-card2);font-style:normal;font-size:24px}
+.share-row .ap.me i{background:linear-gradient(135deg,#21a038,#0b6b22);color:#fff;font-weight:800;box-shadow:0 0 0 3px rgba(76,211,106,.35)}
+.share-row .ap.me{color:var(--p-ink)}
+.spinner{width:42px;height:42px;border-radius:50%;border:4px solid var(--p-card2);border-top-color:var(--p-ok);animation:sp .8s linear infinite;margin:40px auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.prev{background:#f4f1e8;color:#222;border-radius:12px;padding:14px;font:13px/1.5 Georgia,serif;white-space:pre-line;position:relative}
+.prev::after{content:"ОБРАЗЕЦ";position:absolute;right:10px;top:8px;font:800 10px/1 Inter,sans-serif;color:#c23a2e;letter-spacing:.1em}
+.prev .hl{background:#ffe08a;border-radius:3px}
+.log{font-size:12px;color:var(--p-muted);border-left:2px solid var(--p-line);padding-left:10px;margin:6px 0}
+.ob{display:flex;flex-direction:column;height:100%;padding:24px 22px 26px}
+.ob .big{font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:24px 0 10px}
+.ob li{margin:10px 0;color:#cdd8d0;font-size:14.5px;list-style:none;display:flex;gap:10px}
+.ob li i{font-style:normal;color:var(--p-ok)}
+.ob ul{padding:0;margin:10px 0}
+.ob .grow{flex:1}
+/* team, footer */
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.person{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.person .av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#21a038,#0b6b22);margin-bottom:10px}
+.person b{display:block}.person span{font-size:13px;color:var(--muted)}
+footer{padding:36px 0 60px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.scen,.why{position:static;width:100%;max-width:560px}.scen{flex-direction:row;flex-wrap:wrap}.scen button{flex:1 1 240px}.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.team{grid-template-columns:1fr 1fr}h1{font-size:40px}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.phone{transform:scale(.88);transform-origin:top center;margin-bottom:-90px}nav.top a.hide{display:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <div class="logo"><i>Д</i>Дело <span style="font-weight:400;color:var(--muted);font-size:13px">прототип v4</span></div>
+  <span class="sp"></span>
+  <a class="hide" href="#problem">Проблема</a>
+  <a class="hide" href="#hyp">Гипотезы</a>
+  <a href="#proto">Прототип</a>
+  <a class="hide" href="#mvp">MVP</a>
+  <a class="hide" href="#team">Команда</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="kicker">● НИУ ВШЭ × заказчик · курсовой проект 2026</span>
+    <h1>Документы и сроки — <em>в одном месте</em>, без доступа к вашей почте</h1>
+    <p class="lead">Перешлите помощнику полис, справку или письмо из любого мессенджера. Он найдёт документ по вашим словам, заметит срок и предложит напоминание — и ничего не сделает без вашего подтверждения.</p>
+    <div class="cta"><a class="btn pri" href="#proto">Открыть прототип →</a><a class="btn sec" href="#problem">Что показало исследование</a></div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><b>10 + 517</b><span>глубинных интервью и анкет в трёх панелях (Fastuna 374, Pathway 131, Typeform 12)</span></div>
+    <div class="stat"><b>81 %</b><span>сталкивались хотя бы с одной из пяти проблем за 3 месяца (Pathway)</span></div>
+    <div class="stat"><b>47–56 %</b><span>«точно» или «скорее» попробовали бы помощника (Fastuna / Pathway)</span></div>
+    <div class="stat"><b>8–14 %</b><span>хотят пользоваться только внутри мессенджера — бот как основной интерфейс отклонён</span></div>
+  </div>
+</div></header>
+
+<section id="problem"><div class="wrap">
+  <h2 class="reveal">Проблема: важное лежит в разных местах, а сроки живут отдельно от документов</h2>
+  <p class="sub reveal">Доля респондентов, с кем это случалось хотя бы раз за последние 3 месяца. Pathway — 131 полная анкета, Fastuna — 374 анкеты, возраст 20–55 (Pathway) и 18–45 (Fastuna), города 100 тыс.+.</p>
+  <div class="cards">
+    <div class="card reveal"><span class="tag">P3 · подтверждена</span><h3>Не могли быстро найти документ</h3><p>Pathway 58 %, Fastuna 49 %. Каждый четвёртый искал дольше 5 минут или так и не нашёл.</p><div class="bar"><i style="--w:58%"></i></div></div>
+    <div class="card reveal"><span class="tag">P1 · подтверждена</span><h3>Пропустили или чуть не пропустили срок</h3><p>Pathway 48 %, Fastuna 47 %. Главная причина — «держал в голове и забыл» (25 %) и «отложил» (19 %).</p><div class="bar"><i style="--w:48%"></i></div></div>
+    <div class="card reveal"><span class="tag">P5 · подтверждена</span><h3>Документ был нужен без интернета</h3><p>Pathway 38 %, Fastuna 48 %. «Открывается без интернета» — возможность № 1 в обеих панелях (57 % и 37 %).</p><div class="bar"><i style="--w:48%"></i></div></div>
+    <div class="card reveal"><span class="tag part">P2 · частично</span><h3>Сохранённое лежит неразобранным</h3><p>Случается у 41–45 %, но откладывают разбор лишь 21–29 % пересылающих себе — ниже порога 40 %.</p><div class="bar"><i style="--w:41%"></i></div></div>
+    <div class="card reveal"><span class="tag">P6 · подтверждена</span><h3>Семейный администратор</h3><p>58 % ведут дела не только свои. У них проблемы поиска и сроков на 13 п. п. чаще (76 % против 64 %).</p><div class="bar"><i style="--w:58%"></i></div></div>
+    <div class="card reveal"><span class="tag no">P4 · не подтверждена</span><h3>Важное тонет в почте</h3><p>Почта — место хранения лишь у 15–26 %, «письмо потерялось» — у 27–39 %. Почту делаем опцией, а не ядром.</p><div class="bar"><i style="--w:27%"></i></div></div>
+  </div>
+</div></section>
+
+<section id="hyp"><div class="wrap">
+  <h2 class="reveal">Барьеры и решения: что проверили и что из этого следует</h2>
+  <p class="sub reveal">Каждой возможности прототипа соответствует гипотеза. Пороги заданы в гайде количественного исследования до запуска опросов.</p>
+  <table class="h reveal">
+    <tr><th>ID</th><th>Гипотеза</th><th>Порог</th><th>Факт</th><th>Решение в прототипе</th></tr>
+    <tr><td><span class="tag">B1</span></td><td>Люди не дадут ИИ полный доступ к личным данным</td><td>уровни доступа 0–1 ≥ 60 %</td><td class="n">71 % / 60 %</td><td>Видит только то, что вы переслали; экран «Что хранится», удалить всё одним действием; ничего без подтверждения</td></tr>
+    <tr><td><span class="tag">B2</span></td><td>Работать с важным внутри переписки неудобно</td><td>«только бот» ≤ 30 %</td><td class="n">14 % / 8 %</td><td>Отдельное приложение + кнопка «Поделиться» из любого мессенджера</td></tr>
+    <tr><td><span class="tag">P1</span></td><td>Срок теряется, потому что живёт отдельно от документа</td><td>≥ 40 %; причина ≥ 50 %</td><td class="n">48 % / 47 %; 54 %</td><td>Сам находит срок в документе и предлагает напоминание с цитатой</td></tr>
+    <tr><td><span class="tag">P3</span></td><td>Трудно быстро найти сохранённый документ</td><td>≥ 40 %</td><td class="n">58 % / 49 %</td><td>Поиск по своим словам: «полис машины», «справка ребёнка»</td></tr>
+    <tr><td><span class="tag">P5</span></td><td>Документ недоступен там, где нет связи</td><td>≥ 20 %; Kano M+O ≥ 30 %</td><td class="n">38 % / 48 %; 38 %</td><td>Выбранные документы открываются без интернета</td></tr>
+    <tr><td><span class="tag">P6</span></td><td>Семейному администратору не с кем разделить дела</td><td>≥ 25 %; разница ≥ 10 п. п.</td><td class="n">58 %; +13 п. п.</td><td>Доступ к выбранным документам для близкого (Should, после MVP)</td></tr>
+  </table>
+</div></section>
+
+<section id="proto"><div class="wrap">
+  <h2 class="reveal">Интерактивный прототип</h2>
+  <p class="sub reveal">Выберите сценарий слева или просто нажимайте в телефоне. Все документы вымышленные и помечены «ОБРАЗЕЦ»; ничего никуда не отправляется. Значок сети в статус-баре переключает режим «без интернета».</p>
+  <div class="stage">
+    <div class="scen" id="scen"></div>
+    <div class="phone"><div class="screen" id="screen"></div></div>
+    <aside class="why" id="why"></aside>
+  </div>
+</div></section>
+
+<section id="mvp"><div class="wrap">
+  <h2 class="reveal">Объём MVP и как поймём, что получилось</h2>
+  <p class="sub reveal">Приоритет — по Kano (Pathway, n = 131) и выбору «три самые важные возможности» (Fastuna, n = 374).</p>
+  <div class="cards">
+    <div class="card reveal"><span class="tag">Must</span><h3>Ядро</h3><p>Приём из «Поделиться» · поиск по словам · срок из документа + напоминание с подтверждением · офлайн-доступ к выбранным · «Что хранится» и удаление.</p></div>
+    <div class="card reveal"><span class="tag part">Should</span><h3>Вторая волна</h3><p>Автораскладка по папкам · доступ для близкого человека · подключение почты, календаря и облака по желанию.</p></div>
+    <div class="card reveal"><span class="tag no">Won’t (пока)</span><h3>Не делаем в MVP</h3><p>Полный доступ к почте по умолчанию · бот как единственный интерфейс · хранение паспорта, карт и паролей (57 %, 49 % и 52 % не передали бы).</p></div>
+  </div>
+  <div class="cards" style="margin-top:16px">
+    <div class="card reveal"><span class="tag">North Star</span><h3>Сроки, закрытые вовремя</h3><p>Число подтверждённых напоминаний, по которым пользователь отметил «сделано» до даты, на активного пользователя в месяц.</p></div>
+    <div class="card reveal"><span class="tag">Активация</span><h3>≥ 40 % за 7 дней</h3><p>Новый пользователь переслал ≥ 3 документа и подтвердил ≥ 1 напоминание.</p></div>
+    <div class="card reveal"><span class="tag">Удержание</span><h3>W4 ≥ 25 %</h3><p>Возвращаются за документом или к сроку на 4-й неделе. Guardrail: доля «удалить всё» ≤ 5 % в первый месяц.</p></div>
+  </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <h2 class="reveal">Команда проекта</h2>
+  <p class="sub reveal">НИУ ВШЭ, магистерская программа, курс «Управление продуктом». Куратор — В. В. Корнилов.</p>
+  <div class="team">
+    <div class="person reveal"><div class="av">СЕ</div><b>Сергей Емельянов</b><span>Руководитель проекта, продакт-менеджер</span></div>
+    <div class="person reveal"><div class="av">АГ</div><b>Александр Голанков</b><span>Исследователь, UX</span></div>
+    <div class="person reveal"><div class="av">ЕЗ</div><b>Екатерина Зуева</b><span>Исследователь, UX</span></div>
+    <div class="person reveal"><div class="av">ДЯ</div><b>Дмитрий Яковлев</b><span>Продуктовый аналитик</span></div>
+    <div class="person reveal"><div class="av">АВ</div><b>Александр Винокуров</b><span>AI-продукт, прототип</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Прототип v4 построен на прототипе v3 (А. Винокуров), 10 глубинных интервью и трёх количественных опросах (декабрь 2026). Учебный проект; все данные в прототипе вымышленные. Рабочее название «Дело» не связано с существующими продуктами.</div></footer>
+
+<script>
+"use strict";
+/* ---------- даты относительно сегодняшнего дня ---------- */
+const T0=new Date();T0.setHours(12,0,0,0);
+const plus=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d};
+const fmt=d=>String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
+const dd=d=>String(d.getDate()).padStart(2,"0");
+const MON=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+const mon=d=>MON[d.getMonth()];
+const daysTo=d=>Math.round((d-T0)/864e5);
+
+/* ---------- состояние ---------- */
+const FOLD={"Автомобиль":"🚗","Здоровье":"🩺","Дети":"🎒","Дом":"🏠","Финансы":"💳","Поездки":"✈️"};
+let S;
+function fresh(){
+  S={view:"welcome",tab:"home",online:true,confirmOnly:true,family:false,conn:{mail:false,cal:false,cloud:false},
+    docs:[
+      {id:"tech",title:"Запись на ТО",folder:"Автомобиль",src:"Галерея, скриншот",off:false,due:plus(12),dueLabel:"ТО в автосервисе",
+       body:"Автосервис «Пример».\nВы записаны на техобслуживание "+fmt(plus(12))+" в 10:00.",keys:"то техобслуживание сервис машина авто запись",remind:true},
+      {id:"kid",title:"Справка в бассейн — Маша",folder:"Дети",src:"MAX, чат «Родители 3Б»",off:true,due:plus(5),dueLabel:"справка действует до",
+       body:"Медицинская справка для посещения бассейна.\nВыдана: "+fmt(plus(-85))+".\nДействительна до "+fmt(plus(5))+".",keys:"справка бассейн ребенок ребёнка маша дети врач медицинская",remind:true},
+      {id:"rent",title:"Квитанция ЖКУ, ноябрь",folder:"Дом",src:"Почта (переслано)",off:false,due:null,
+       body:"Единый платёжный документ за ноябрь.\nК оплате: 6 418,20 ₽.",keys:"квитанция жку коммуналка квартира оплата счет",remind:false},
+      {id:"vac",title:"Сертификат прививок",folder:"Здоровье",src:"Telegram, Избранное",off:true,due:null,
+       body:"Сертификат профилактических прививок.\nПоследняя ревакцинация: "+fmt(plus(-400))+".",keys:"прививки сертификат здоровье врач вакцина",remind:false}
+    ],
+    log:["Сохранён «Сертификат прививок» — из Telegram, вы подтвердили","Сохранена «Справка в бассейн — Маша» — из MAX, вы подтвердили","Напоминание о справке поставлено — вы подтвердили"],
+    pending:null,query:"",openId:null};
+}
+fresh();
+const INCOMING={id:"osago",title:"Полис ОСАГО",folder:"Автомобиль",src:"MAX, чат «Страховая „Пример“»",off:false,due:plus(30),dueLabel:"полис действует до",
+  body:"Полис ОСАГО № ОБР-000123.\nАвтомобиль «Пример», госномер А000АА.\nДействует с "+fmt(plus(-335))+" по "+fmt(plus(30))+" включительно.",
+  quote:"Действует … по "+fmt(plus(30))+" включительно",keys:"полис осаго страховка машина авто автомобиль страховой гаи",remind:false};
+
+/* ---------- сценарии и пояснения ---------- */
+const SCEN=[
+ {k:"welcome",t:"Первый запуск",s:"Обещание приватности до любых действий",h:"B1"},
+ {k:"share",t:"Переслать полис из мессенджера",s:"«Поделиться» → срок найден → напоминание",h:"B2 · P1"},
+ {k:"search",t:"Найти документ своими словами",s:"«справка ребёнка» — за секунды",h:"P3"},
+ {k:"offline",t:"Без интернета",s:"Выбранные документы открываются офлайн",h:"P5"},
+ {k:"stored",t:"Что хранится",s:"Список всего, журнал действий, удалить всё",h:"B1"},
+ {k:"settings",t:"Подключения по желанию",s:"Почта, календарь, облако, близкий человек",h:"P4 · P6"}
+];
+const WHY={
+ welcome:{tag:"B1 · доверие",t:"Сначала — граница доступа",p:"Первый экран объясняет, что помощник видит только присланное вами. В интервью полный доступ к почте не дал бы никто; в опросах на уровни 0–1 согласны 71 % (Pathway) и 60 % (Fastuna).",ev:[["Готовы дать только присланное или ничего — Pathway","71 %"],["То же — Fastuna","60 %"],["Готовы дать всю почту и файлы","6–13 %"],["«Ничего не делает без подтверждения» — фактор доверия № 1","36 %"]],q:"«Ну смотри, если мне нужно, я сама перешлю. В почту лезть не надо» — интервью"},
+ share:{tag:"B2 · P1 · канал и сроки",t:"Документ приходит туда, где он уже есть",p:"Документ отправляется из мессенджера так же, как фото другу. Помощник показывает срок с цитатой из документа и ждёт подтверждения: напоминание ставит человек, а не ИИ.",ev:[["Пропускали или чуть не пропустили срок — Pathway / Fastuna","48 / 47 %"],["Причина: держал в голове, не записал, записал отдельно","54 % пропустивших"],["Хотят только бота в мессенджере","14 / 8 %"],["Отдельное приложение","44 / 28 %"]],q:"Kano: «Поделиться» и «находит срок» — привлекательные функции (Better 0,55 и 0,53)."},
+ search:{tag:"P3 · поиск",t:"Поиск по смыслу, а не по имени файла",p:"Человек помнит, что это «справка ребёнка в бассейн», а не «IMG_2231.jpg». Помощник ищет по содержанию и подсвечивает фрагмент.",ev:[["Не могли быстро найти — Pathway / Fastuna","58 / 49 %"],["Искали дольше 5 минут или не нашли","25 / 23 %"],["«Находит по моим словам» — в тройке важных","45 / 34 %"],["Kano: привлекательная, Better","0,58"]],q:"Самая сильная «радующая» функция по Kano."},
+ offline:{tag:"P5 · офлайн",t:"Документы под рукой там, где нет связи",p:"В поликлинике, на парковке, в поездке. Отмеченные документы хранятся на устройстве и открываются без сети. Переключите значок сети в статус-баре.",ev:[["Документ был нужен без интернета — Pathway / Fastuna","38 / 48 %"],["«Открывается без интернета» — возможность № 1","57 / 37 %"],["Без неё не стали бы пользоваться (Fastuna)","31 %"],["Kano: Must + One-dimensional","38 %"]],q:"Единственная функция с заметным Worse (−0,44): её отсутствие раздражает."},
+ stored:{tag:"B1 · прозрачность",t:"Видно всё, что хранится, — и можно всё удалить",p:"Экран «Что хранится» показывает каждый документ, источник и журнал действий помощника. Удаление — одним действием, с подтверждением.",ev:[["«Показывает список и даёт удалить» — в тройке важных (Pathway)","43 %"],["Без этого не стали бы пользоваться (Fastuna)","24 %"],["Не передали бы паспорт / пароли / карты","57 / 52 / 49 %"],["«Видно журнал действий» — фактор доверия","17 %"]],q:"Прозрачность — условие входа, а не дополнительная функция."},
+ settings:{tag:"P4 · P6 · опции",t:"Больше возможностей — только по желанию",p:"Почта, календарь и облако по умолчанию выключены. Гипотеза «важное тонет в почте» не подтвердилась, поэтому почта — опция. Доступ для близкого — для семейных администраторов (58 % ведут не только свои дела).",ev:[["Почта среди мест хранения — Pathway / Fastuna","15 / 26 %"],["«Письмо потерялось» за 3 месяца","27 / 39 %"],["Ведут дела не только свои (Pathway)","58 %"],["Проблемы поиска и сроков у них чаще на","+13 п. п."]],q:"Формулировка согласована с заказчиком: «при желании можно подключить свою почту, привычный календарь и облако»."}
+};
+let scenK="welcome";
+function renderScen(){
+  const el=document.getElementById("scen");
+  el.innerHTML=SCEN.map((s,i)=>`<button aria-pressed="${s.k===scenK}" data-k="${s.k}"><span class="num">${i+1}</span><span><b>${s.t}</b><small>${s.s} · ${s.h}</small></span></button>`).join("")+`<button class="reset" data-k="reset">↺ Начать заново</button>`;
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>runScen(b.dataset.k));
+}
+function renderWhy(k){
+  const w=WHY[k]||WHY.welcome;
+  document.getElementById("why").innerHTML=`<span class="tag">${w.tag}</span><h3>${w.t}</h3><p>${w.p}</p><div class="ev">${w.ev.map(e=>`<div><span>${e[0]}</span><b>${e[1]}</b></div>`).join("")}</div><div class="q">${w.q}</div>`;
+}
+function setScen(k){scenK=k;renderScen();renderWhy(k)}
+function runScen(k){
+  if(k==="reset"){fresh();setScen("welcome");render();return}
+  setScen(k);
+  if(k==="welcome"){S.view="welcome"}
+  else if(k==="share"){S.view="chat";S.online=true}
+  else if(k==="search"){S.view="app";S.tab="search";S.query="";S.online=true}
+  else if(k==="offline"){S.view="app";S.tab="home";S.online=false;toastLater("Нет сети: доступны документы с отметкой ⤓")}
+  else if(k==="stored"){S.view="app";S.tab="stored"}
+  else if(k==="settings"){S.view="app";S.tab="settings"}
+  S.openId=null;render();
+}
+
+/* ---------- отрисовка ---------- */
+const $s=()=>document.getElementById("screen");
+function sbar(){
+  const h=new Date();const tm=String(h.getHours()).padStart(2,"0")+":"+String(h.getMinutes()).padStart(2,"0");
+  return `<div class="sbar"><span>${tm}</span><span class="isl"></span><span class="net" id="net" title="Переключить сеть">${S.online?"📶 5G":"<span class='off'>✈︎ Нет сети</span>"} 🔋</span></div>`;
+}
+function render(){
+  let v="";
+  if(S.view==="welcome")v=welcome();
+  else if(S.view==="chat")v=chat();
+  else if(S.view==="app")v=app();
+  $s().innerHTML=sbar()+v;
+  document.getElementById("net").onclick=()=>{S.online=!S.online;if(!S.online&&scenK!=="offline")setScen("offline");render();toast(S.online?"Сеть есть":"Нет сети: открываются только документы с отметкой ⤓")};
+  bind();
+}
+function welcome(){
+  return `<div class="view"><div class="ob">
+    <div class="ava" style="width:56px;height:56px;border-radius:18px;font-size:24px">Д</div>
+    <div class="big">Привет! Я&nbsp;Дело — помощник для&nbsp;документов и&nbsp;сроков</div>
+    <ul>
+      <li><i>✓</i>Вижу только то, что вы сами мне перешлёте. Не вашу почту и не переписку.</li>
+      <li><i>✓</i>Ничего не делаю без вашего подтверждения.</li>
+      <li><i>✓</i>В любой момент покажу всё, что храню, и удалю — одним действием.</li>
+      <li><i>✓</i>Данные хранятся в России.</li>
+    </ul>
+    <div class="grow"></div>
+    <div class="note">Почту, календарь и облако можно подключить позже — только если захотите.</div>
+    <button class="pbtn" data-a="start">Начать</button>
+  </div></div>`;
+}
+function chat(){
+  return `<div class="view">
+    <div class="msg-h"><span class="back" data-a="toapp" style="all:unset;cursor:pointer;font-size:20px">‹</span><div class="ava">С</div><div><b style="font-size:15px">Страховая «Пример»</b><div style="font-size:12px;color:var(--p-muted)">мессенджер · чат с компанией</div></div></div>
+    <div class="msgs">
+      <div class="bub">Здравствуйте! Напоминаем: срок вашего полиса скоро закончится. Полис во вложении.</div>
+      <div class="bub file" data-a="share"><span class="fi">PDF</span><span><b style="font-size:13.5px">Полис_ОСАГО_ОБРАЗЕЦ.pdf</b><br><span style="font-size:12px;color:var(--p-muted)">214 КБ</span></span></div>
+      <div class="hint">Нажмите на файл, чтобы переслать</div>
+      <div class="bub me">Спасибо, посмотрю позже</div>
+    </div></div>`;
+}
+function app(){
+  let body="";
+  if(S.openId)body=docView();
+  else if(S.tab==="home")body=home();
+  else if(S.tab==="search")body=search();
+  else if(S.tab==="due")body=dues();
+  else if(S.tab==="stored")body=stored();
+  else if(S.tab==="settings")body=settings();
+  const tb=[["home","⌂","Главная"],["search","⌕","Поиск"],["due","◷","Сроки"],["stored","▤","Хранится"],["settings","⚙","Настройки"]];
+  return `<div class="view" style="animation:none">${body}<div class="tabbar">${tb.map(t=>`<button class="${S.tab===t[0]&&!S.openId?"on":""}" data-tab="${t[0]}"><span class="i">${t[1]}</span>${t[2]}</button>`).join("")}</div></div>`;
+}
+const docsSorted=()=>S.docs.filter(d=>d.due).sort((a,b)=>a.due-b.due);
+function dueCard(d){const n=daysTo(d.due);return `<div class="dl ${n<=7?"hot":""}" data-open="${d.id}"><div class="d">${dd(d.due)}<small>${mon(d.due)}</small></div><div style="flex:1"><b>${d.title}</b><span>${d.dueLabel} · через ${n} дн. ${d.remind?"· 🔔":""}</span></div></div>`}
+function docRow(d,q){
+  const dis=!S.online&&!d.off;
+  let t=d.title;
+  if(q){const m=matchSnippet(d,q);return `<div class="doc ${dis?"dis":""}" data-open="${d.id}"><div class="fi">📄${d.off?'<span class="off">⤓</span>':""}</div><div style="flex:1"><b>${t}</b><span>${m}</span></div></div>`}
+  return `<div class="doc ${dis?"dis":""}" data-open="${d.id}"><div class="fi">📄${d.off?'<span class="off">⤓</span>':""}</div><div style="flex:1"><b>${t}</b><span>${FOLD[d.folder]||""} ${d.folder} · ${d.src}</span></div>${dis?'<span style="font-size:11px;color:var(--p-warn)">нужна сеть</span>':""}</div>`;
+}
+function home(){
+  const cnt=f=>S.docs.filter(d=>d.folder===f).length;
+  return `<div class="ph-h"><div class="ava">Д</div><h4>Дело</h4></div><div class="scroll">
+    <div class="p-search" data-tab="search">⌕ <span>Найти: «полис машины», «справка Маши»…</span></div>
+    ${!S.online?'<div class="note" style="border:1px solid #5a4316;color:#f0c98a">✈︎ Нет сети. Открываются документы с отметкой ⤓ — они сохранены на телефоне.</div>':""}
+    <div class="p-sec">Ближайшие сроки</div>
+    ${docsSorted().slice(0,3).map(dueCard).join("")||'<div class="note">Сроков пока нет</div>'}
+    <div class="p-sec">Папки · раскладываю сам</div>
+    <div class="grid2">${Object.keys(FOLD).map(f=>`<div class="fold" data-folder="${f}"><div class="ic">${FOLD[f]}</div><b>${f}</b><span>${cnt(f)} док.</span></div>`).join("")}</div>
+    <div class="p-sec">Недавние</div>
+    ${S.docs.slice().reverse().slice(0,3).map(d=>docRow(d)).join("")}
+    <button class="pbtn g" data-a="tochat" style="margin-top:10px">＋ Как переслать документ из мессенджера</button>
+  </div>`;
+}
+const norm=s=>s.toLowerCase().replace(/ё/g,"е");
+function scoreDoc(d,q){const w=norm(q).split(/\s+/).filter(x=>x.length>1);if(!w.length)return 0;const hay=norm(d.title+" "+d.keys+" "+d.body+" "+d.folder);return w.reduce((s,x)=>s+(hay.includes(x.slice(0,Math.max(3,x.length-2)))?1:0),0)}
+function matchSnippet(d,q){const w=norm(q).split(/\s+/).filter(x=>x.length>1).map(x=>x.slice(0,Math.max(3,x.length-2)));const line=d.body.split("\n").find(l=>w.some(x=>norm(l).includes(x)))||d.body.split("\n")[0];let out=line;w.forEach(x=>{const i=norm(out).indexOf(x);if(i>=0)out=out.slice(0,i)+"<mark>"+out.slice(i,i+x.length)+"</mark>"+out.slice(i+x.length)});return out}
+function search(){
+  const q=S.query;const res=q?S.docs.map(d=>[scoreDoc(d,q),d]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):[];
+  return `<div class="ph-h"><h4>Поиск</h4></div><div class="scroll">
+   <label class="p-search">⌕ <input id="q" placeholder="Скажите своими словами" value="${q}" autocomplete="off"></label>
+   <div class="chipz">${["справка ребёнка","полис машины","квитанция за квартиру","прививки"].map(c=>`<button class="chip" data-q="${c}">${c}</button>`).join("")}</div>
+   ${q?(res.length?`<div class="p-sec">Найдено: ${res.length} · 0,4 с</div>`+res.map(d=>docRow(d,q)).join(""):'<div class="note">Ничего не нашлось. Попробуйте другие слова — я ищу по содержанию документа, а не по имени файла.</div>'):'<div class="note">Ищу по тексту внутри документов и фото: не нужно помнить, как назывался файл.</div>'}
+  </div>`;
+}
+function dues(){
+  return `<div class="ph-h"><h4>Сроки</h4></div><div class="scroll">
+  <div class="note">Каждый срок найден в документе и подтверждён вами. Напоминание приходит за 7 дней и за 1 день.</div>
+  ${docsSorted().map(dueCard).join("")}</div>`;
+}
+function stored(){
+  return `<div class="ph-h"><h4>Что хранится</h4></div><div class="scroll">
+   <div class="note">Только то, что вы прислали: <b style="color:var(--p-ink)">${S.docs.length} документов</b>. Почта, переписка и галерея не подключены.</div>
+   ${S.docs.map(d=>`<div class="doc"><div class="fi">📄${d.off?'<span class="off">⤓</span>':""}</div><div style="flex:1" data-open="${d.id}"><b>${d.title}</b><span>${d.src}</span></div><button class="chip" data-del="${d.id}" style="color:#ff8b7d">Удалить</button></div>`).join("")}
+   <div class="p-sec">Журнал действий</div>
+   ${S.log.slice().reverse().slice(0,6).map(l=>`<div class="log">${l}</div>`).join("")}
+   <button class="pbtn r" data-a="delall" style="margin-top:14px">Удалить всё</button>
+  </div>`;
+}
+function setRow(k,t,s,on){return `<div class="set"><div><b>${t}</b><span>${s}</span></div><div class="sw ${on?"on":""}" data-sw="${k}"></div></div>`}
+function settings(){
+  return `<div class="ph-h"><h4>Настройки</h4></div><div class="scroll">
+   <div class="p-sec">Подключения · по желанию</div>
+   ${setRow("mail","Почта","Сообщать о важных письмах: билеты, чеки, полисы",S.conn.mail)}
+   ${setRow("cal","Календарь","Сохранять подтверждённые сроки в ваш календарь",S.conn.cal)}
+   ${setRow("cloud","Облако","Копия документов в вашем облаке",S.conn.cloud)}
+   <div class="p-sec">Семья</div>
+   ${setRow("family","Доступ для близкого","Он увидит только выбранные вами документы и сроки",S.family)}
+   <div class="p-sec">Безопасность</div>
+   ${setRow("confirm","Только с моим подтверждением","Сохранение, напоминания и удаление — после «Да»",S.confirmOnly)}
+   <div class="note">Все подключения выключены по умолчанию. Помощник работает и без них.</div>
+  </div>`;
+}
+function docView(){
+  const d=S.docs.find(x=>x.id===S.openId);if(!d)return home();
+  const blocked=!S.online&&!d.off;
+  let body=d.body;if(d.due){const f=fmt(d.due);body=body.replace(f,`<span class="hl">${f}</span>`)}
+  return `<div class="ph-h"><button class="back" data-a="close">‹</button><h4 style="font-size:18px">${d.title}</h4></div><div class="scroll">
+   ${blocked?'<div class="note" style="color:#f0c98a">Нет сети, а этот документ не сохранён на телефоне. Отметьте «Без интернета» — и в следующий раз он откроется офлайн.</div>':`<div class="prev">${body}</div>`}
+   ${d.due?`<div class="found"><b>🔔 ${d.dueLabel}: ${fmt(d.due)}</b><div class="q">Напомню за 7 дней и за 1 день · через ${daysTo(d.due)} дн.</div></div>`:""}
+   ${setRow("off:"+d.id,"Открывать без интернета","Хранится на телефоне в зашифрованном виде",d.off)}
+   <div class="set"><div><b>Папка</b><span>${FOLD[d.folder]} ${d.folder} · определил сам</span></div><button class="chip" data-a="move">Изменить</button></div>
+   <div class="set"><div><b>Источник</b><span>${d.src}</span></div></div>
+   <div class="row" style="margin-top:10px"><button class="pbtn g" data-a="sharefam">Показать близкому</button><button class="pbtn r" data-del="${d.id}">Удалить</button></div>
+  </div>`;
+}
+/* ---------- шиты ---------- */
+function sheet(html){const bg=document.createElement("div");bg.className="sheet-bg";bg.innerHTML=`<div class="sheet"><div class="grab"></div>${html}</div>`;bg.onclick=e=>{if(e.target===bg)bg.remove()};$s().appendChild(bg);bindIn(bg);return bg}
+function closeSheets(){$s().querySelectorAll(".sheet-bg").forEach(x=>x.remove())}
+function toast(t){$s().querySelectorAll(".toast").forEach(x=>x.remove());const e=document.createElement("div");e.className="toast";e.textContent=t;$s().appendChild(e);setTimeout(()=>e.remove(),2600)}
+function toastLater(t){setTimeout(()=>toast(t),350)}
+function shareSheet(){
+  sheet(`<h5>Поделиться</h5><p>Полис_ОСАГО_ОБРАЗЕЦ.pdf</p>
+  <div class="share-row"><div class="ap me" data-a="pick"><i>Д</i>Дело</div><div class="ap"><i>💬</i>Мама</div><div class="ap"><i>⭐</i>Избранное</div><div class="ap"><i>✉︎</i>Почта</div><div class="ap"><i>☁︎</i>Диск</div></div>
+  <div class="note">Так же, как вы пересылаете фото другу. Отдельно открывать помощника не нужно.</div>`);
+}
+function processing(){
+  closeSheets();
+  const bg=sheet(`<div class="spinner"></div><p style="text-align:center">Читаю документ…</p>`);
+  setTimeout(()=>{bg.remove();foundSheet()},1100);
+}
+function foundSheet(){
+  const d=INCOMING;
+  sheet(`<h5>Сохранить «${d.title}»?</h5><p>Положу в папку ${FOLD[d.folder]} <b style="color:var(--p-ink)">${d.folder}</b>. Можно поменять.</p>
+   <div class="found"><b>Нашёл срок: ${d.dueLabel} ${fmt(d.due)}</b><div class="q">Цитата из документа: «${d.quote}»</div></div>
+   <p style="margin-bottom:6px">Когда напомнить?</p>
+   <div class="chipz" id="when"><button class="chip" data-w="30">за месяц</button><button class="chip on" data-w="7">за 7 дней</button><button class="chip" data-w="1">за 1 день</button></div>
+   <div class="row"><button class="pbtn g" data-a="saveonly">Только сохранить</button><button class="pbtn" data-a="saveremind">Сохранить и напомнить</button></div>`);
+}
+function confirmDel(id){
+  const d=S.docs.find(x=>x.id===id);
+  sheet(`<h5>Удалить «${d.title}»?</h5><p>Документ и связанные напоминания исчезнут с телефона и сервера. Действие нельзя отменить.</p><div class="row"><button class="pbtn g" data-a="cancel">Отмена</button><button class="pbtn r" data-a="dodel" data-id="${id}">Удалить</button></div>`);
+}
+/* ---------- события ---------- */
+function bind(){bindIn($s())}
+function bindIn(root){
+  root.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.openId=null;
+    const map={home:null,search:"search",due:"share",stored:"stored",settings:"settings"};if(map[S.tab]&&S.tab!=="due")setScen(map[S.tab]);render();if(S.tab==="search")setTimeout(()=>{const q=document.getElementById("q");q&&q.focus()},50)});
+  root.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{S.openId=b.dataset.open;render()});
+  root.querySelectorAll("[data-folder]").forEach(b=>b.onclick=()=>{S.tab="search";S.query=b.dataset.folder;setScen("search");render()});
+  root.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{S.query=b.dataset.q;render()});
+  root.querySelectorAll("[data-del]").forEach(b=>b.onclick=e=>{e.stopPropagation();confirmDel(b.dataset.del)});
+  root.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{root.querySelectorAll("[data-w]").forEach(x=>x.classList.remove("on"));b.classList.add("on")});
+  root.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.sw;
+    if(k.startsWith("off:")){const d=S.docs.find(x=>x.id===k.slice(4));d.off=!d.off;S.log.push((d.off?"Документ «"+d.title+"» доступен без интернета":"Офлайн-копия «"+d.title+"» удалена")+" — вы подтвердили");render();toast(d.off?"Сохранён на телефоне ⤓":"Офлайн-копия удалена");return}
+    if(k==="family"){S.family=!S.family;render();toast(S.family?"Выберите, какие документы увидит близкий":"Доступ для близкого выключен");return}
+    if(k==="confirm"){toast("Этот режим нельзя выключить в прототипе: подтверждение — основа доверия");return}
+    S.conn[k]=!S.conn[k];
+    if(S.conn[k]){S.conn[k]=false;sheet(`<h5>Подключить ${k==="mail"?"почту":k==="cal"?"календарь":"облако"}?</h5><p>${k==="mail"?"Я буду видеть только письма с билетами, чеками и полисами и сообщать о важных. Остальную почту не читаю.":k==="cal"?"Подтверждённые сроки появятся в вашем календаре.":"Копии документов будут храниться в вашем облаке."} Отключить можно в любой момент.</p><div class="row"><button class="pbtn g" data-a="cancel">Не сейчас</button><button class="pbtn" data-a="conn" data-id="${k}">Подключить</button></div>`)}
+    else{S.log.push("Подключение отключено — вы подтвердили");render()}
+  });
+  const q=root.querySelector("#q");if(q){q.oninput=()=>{S.query=q.value;const pos=q.selectionStart;render();const n=document.getElementById("q");n.focus();n.setSelectionRange(pos,pos)}}
+  root.querySelectorAll("[data-a]").forEach(b=>b.onclick=e=>{e.stopPropagation();act(b.dataset.a,b)});
+}
+function act(a,b){
+  if(a==="start"){S.view="app";S.tab="home";render();toast("Готово. Перешлите первый документ из мессенджера");return}
+  if(a==="tochat"){S.view="chat";setScen("share");render();return}
+  if(a==="toapp"){S.view="app";render();return}
+  if(a==="share"){shareSheet();return}
+  if(a==="pick"){processing();return}
+  if(a==="saveonly"||a==="saveremind"){
+    if(!S.docs.find(d=>d.id==="osago")){const d=Object.assign({},INCOMING);d.remind=a==="saveremind";S.docs.push(d);
+      S.log.push("Сохранён «Полис ОСАГО» — из мессенджера, вы подтвердили");if(d.remind)S.log.push("Напоминание о полисе за 7 дней — вы подтвердили")}
+    closeSheets();S.view="app";S.tab="due";S.openId=null;render();toast(a==="saveremind"?"Сохранено. Напомню за 7 дней до "+fmt(INCOMING.due):"Сохранено в «Автомобиль»");return}
+  if(a==="close"){S.openId=null;render();return}
+  if(a==="cancel"){closeSheets();return}
+  if(a==="dodel"){const id=b.dataset.id;const d=S.docs.find(x=>x.id===id);S.docs=S.docs.filter(x=>x.id!==id);S.log.push("Удалён «"+d.title+"» — вы подтвердили");S.openId=null;closeSheets();render();toast("Удалено");return}
+  if(a==="delall"){sheet(`<h5>Удалить всё?</h5><p>Все ${S.docs.length} документов, напоминания и офлайн-копии будут удалены с телефона и сервера. Действие нельзя отменить.</p><div class="row"><button class="pbtn g" data-a="cancel">Отмена</button><button class="pbtn r" data-a="dodelall">Удалить всё</button></div>`);return}
+  if(a==="dodelall"){S.docs=[];S.log.push("Удалено всё — вы подтвердили");closeSheets();render();toast("Всё удалено. Хранилище пустое");return}
+  if(a==="conn"){S.conn[b.dataset.id]=true;S.log.push("Подключено: "+({mail:"почта",cal:"календарь",cloud:"облако"})[b.dataset.id]+" — вы подтвердили");closeSheets();render();toast("Подключено. Отключить можно в любой момент");return}
+  if(a==="move"){const d=S.docs.find(x=>x.id===S.openId);sheet(`<h5>Переложить в папку</h5><div class="chipz">${Object.keys(FOLD).map(f=>`<button class="chip ${f===d.folder?"on":""}" data-a="mv" data-f="${f}">${FOLD[f]} ${f}</button>`).join("")}</div>`);return}
+  if(a==="mv"){const d=S.docs.find(x=>x.id===S.openId);d.folder=b.dataset.f;closeSheets();render();toast("Перенесено. Запомню на будущее");return}
+  if(a==="sharefam"){sheet(`<h5>Показать близкому</h5><p>Близкий увидит только этот документ и его срок. Доступ можно отозвать.</p><div class="share-row"><div class="ap"><i>👩</i>Жена</div><div class="ap"><i>👨</i>Муж</div><div class="ap"><i>👵</i>Мама</div></div><button class="pbtn" data-a="cancel">Готово</button>`);return}
+}
+/* ---------- старт ---------- */
+renderScen();renderWhy("welcome");render();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll&&e.target.closest("section")&&e.target.closest("section").querySelectorAll(".card").forEach(c=>c.classList.add("in"))}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
