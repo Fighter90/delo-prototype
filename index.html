@@ -165,6 +165,49 @@ table.h td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .ob li i{font-style:normal;color:var(--p-ok)}
 .ob ul{padding:0;margin:10px 0}
 .ob .grow{flex:1}
+
+/* ---------- mode switch & bots ---------- */
+.pcol{display:flex;flex-direction:column;align-items:center;gap:14px}
+.modes{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.modes button{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;font:600 14px/1 inherit;color:var(--muted)}
+.modes button[aria-pressed=true]{background:var(--g);color:#fff}
+.modes button.mx[aria-pressed=true]{background:linear-gradient(135deg,#6a4cff,#2f7bff)}
+.modes button.tg[aria-pressed=true]{background:#2a9fd8}
+.bot{position:absolute;inset:44px 0 0 0;display:flex;flex-direction:column}
+.bot .bh{display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bot .bh .bav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#21a038,#0b6b22)}
+.bot .bh b{font-size:15px;display:block}.bot .bh small{font-size:12px}
+.bot .ms{flex:1;overflow:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
+.bot .ms::-webkit-scrollbar{display:none}
+.bm{max-width:84%;padding:8px 11px;border-radius:16px;font-size:14px;line-height:1.38;animation:up .25s}
+.bm.me{align-self:flex-end}
+.bm .t{font-size:10.5px;opacity:.55;text-align:right;margin-top:2px}
+.bm .fl{display:flex;gap:9px;align-items:center}.bm .fl i{width:34px;height:40px;border-radius:8px;background:#c23a2e;color:#fff;font:800 9.5px/40px inherit;text-align:center;font-style:normal}
+.kb{display:grid;gap:4px;margin-top:6px}
+.kb .r{display:flex;gap:4px}
+.kb button{all:unset;cursor:pointer;flex:1;text-align:center;font-size:13px;font-weight:600;padding:8px 6px;border-radius:10px}
+.bot .sug{display:flex;gap:6px;overflow:auto;padding:6px 10px;scrollbar-width:none}
+.bot .sug button{all:unset;cursor:pointer;flex:none;font-size:12.5px;padding:7px 11px;border-radius:99px}
+.bot .inp{display:flex;gap:8px;align-items:center;padding:8px 10px 22px}
+.bot .inp .f{flex:1;border-radius:20px;padding:10px 14px;font-size:14px}
+.bot .inp button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+/* MAX-like */
+.m-max{background:#0f0f14;color:#eef0f7}
+.m-max .bh{background:#17171f;border-bottom:1px solid #24242e}.m-max .bh small{color:#8f93a8}
+.m-max .bm{background:#22222c}.m-max .bm.me{background:linear-gradient(135deg,#5b45f0,#2f6ff0);color:#fff}
+.m-max .kb button{background:#2a2a36;color:#b9c2ff}
+.m-max .sug button{background:#1e1e28;color:#c9ccdd;border:1px solid #2c2c38}
+.m-max .inp{background:#17171f}.m-max .inp .f{background:#22222c;color:#8f93a8}.m-max .inp button{background:linear-gradient(135deg,#6a4cff,#2f7bff);color:#fff}
+/* Telegram-like */
+.m-tg{background:#cfdcc0 radial-gradient(circle at 30% 20%,#dce8cf,#b9cfa5);color:#000}
+.m-tg .bh{background:#fff;color:#000;border-bottom:1px solid #d9d9d9}.m-tg .bh small{color:#7a8a99}
+.m-tg .bm{background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.12)}.m-tg .bm.me{background:#e2fec9}
+.m-tg .kb button{background:rgba(52,88,44,.55);color:#fff}
+.m-tg .sug button{background:#fff;color:#2a8fd0;border:1px solid #dbe3ea}
+.m-tg .inp{background:#fff}.m-tg .inp .f{background:#f1f3f5;color:#8a96a1}.m-tg .inp button{background:#2aabee;color:#fff}
+.m-tg .t{color:#4f9a4a}
+.vpn{font-size:11.5px;text-align:center;padding:5px;background:#fff6d6;color:#7a5b00}
+
 /* team, footer */
 .team{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .person{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -199,7 +242,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13.5px;border-top:1px so
     <div class="stat"><b>10 + 517</b><span>глубинных интервью и анкет в трёх панелях (Fastuna 374, Pathway 131, Typeform 12)</span></div>
     <div class="stat"><b>81 %</b><span>сталкивались хотя бы с одной из пяти проблем за 3 месяца (Pathway)</span></div>
     <div class="stat"><b>47–56 %</b><span>«точно» или «скорее» попробовали бы помощника (Fastuna / Pathway)</span></div>
-    <div class="stat"><b>8–14 %</b><span>хотят пользоваться только внутри мессенджера — бот как основной интерфейс отклонён</span></div>
+    <div class="stat"><b>App + MAX + TG</b><span>приложение — основной интерфейс; боты в MAX (33 %) и Telegram (17 %) — вход и напоминания. «Только бот» выбрали 8–14 %</span></div>
   </div>
 </div></header>
 
@@ -222,7 +265,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13.5px;border-top:1px so
   <table class="h reveal">
     <tr><th>ID</th><th>Гипотеза</th><th>Порог</th><th>Факт</th><th>Решение в прототипе</th></tr>
     <tr><td><span class="tag">B1</span></td><td>Люди не дадут ИИ полный доступ к личным данным</td><td>уровни доступа 0–1 ≥ 60 %</td><td class="n">71 % / 60 %</td><td>Видит только то, что вы переслали; экран «Что хранится», удалить всё одним действием; ничего без подтверждения</td></tr>
-    <tr><td><span class="tag">B2</span></td><td>Работать с важным внутри переписки неудобно</td><td>«только бот» ≤ 30 %</td><td class="n">14 % / 8 %</td><td>Отдельное приложение + кнопка «Поделиться» из любого мессенджера</td></tr>
+    <tr><td><span class="tag">B2</span></td><td>Работать с важным внутри переписки неудобно</td><td>«только бот» ≤ 30 %</td><td class="n">14 % / 8 %</td><td>Приложение — основной интерфейс; боты в MAX и Telegram принимают документы, ищут и присылают напоминания; одно хранилище</td></tr>
     <tr><td><span class="tag">P1</span></td><td>Срок теряется, потому что живёт отдельно от документа</td><td>≥ 40 %; причина ≥ 50 %</td><td class="n">48 % / 47 %; 54 %</td><td>Сам находит срок в документе и предлагает напоминание с цитатой</td></tr>
     <tr><td><span class="tag">P3</span></td><td>Трудно быстро найти сохранённый документ</td><td>≥ 40 %</td><td class="n">58 % / 49 %</td><td>Поиск по своим словам: «полис машины», «справка ребёнка»</td></tr>
     <tr><td><span class="tag">P5</span></td><td>Документ недоступен там, где нет связи</td><td>≥ 20 %; Kano M+O ≥ 30 %</td><td class="n">38 % / 48 %; 38 %</td><td>Выбранные документы открываются без интернета</td></tr>
@@ -232,10 +275,10 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13.5px;border-top:1px so
 
 <section id="proto"><div class="wrap">
   <h2 class="reveal">Интерактивный прототип</h2>
-  <p class="sub reveal">Выберите сценарий слева или просто нажимайте в телефоне. Все документы вымышленные и помечены «ОБРАЗЕЦ»; ничего никуда не отправляется. Значок сети в статус-баре переключает режим «без интернета».</p>
+  <p class="sub reveal">Выберите сценарий слева или просто нажимайте в телефоне. Все документы вымышленные и помечены «ОБРАЗЕЦ»; ничего никуда не отправляется. Над телефоном — переключатель: приложение, бот в MAX и бот в Telegram работают с одним хранилищем. Значок сети в статус-баре переключает режим «без интернета».</p>
   <div class="stage">
     <div class="scen" id="scen"></div>
-    <div class="phone"><div class="screen" id="screen"></div></div>
+    <div class="pcol"><div class="modes" id="modes"><button data-m="app" class="ap">Приложение</button><button data-m="max" class="mx">Бот в MAX</button><button data-m="tg" class="tg">Бот в Telegram</button></div><div class="phone"><div class="screen" id="screen"></div></div></div>
     <aside class="why" id="why"></aside>
   </div>
 </div></section>
@@ -244,8 +287,8 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13.5px;border-top:1px so
   <h2 class="reveal">Объём MVP и как поймём, что получилось</h2>
   <p class="sub reveal">Приоритет — по Kano (Pathway, n = 131) и выбору «три самые важные возможности» (Fastuna, n = 374).</p>
   <div class="cards">
-    <div class="card reveal"><span class="tag">Must</span><h3>Ядро</h3><p>Приём из «Поделиться» · поиск по словам · срок из документа + напоминание с подтверждением · офлайн-доступ к выбранным · «Что хранится» и удаление.</p></div>
-    <div class="card reveal"><span class="tag part">Should</span><h3>Вторая волна</h3><p>Автораскладка по папкам · доступ для близкого человека · подключение почты, календаря и облака по желанию.</p></div>
+    <div class="card reveal"><span class="tag">Must</span><h3>Ядро</h3><p>Приложение + бот в MAX · приём из «Поделиться» · поиск по словам · срок из документа + напоминание с подтверждением · офлайн-доступ к выбранным · «Что хранится» и удаление.</p></div>
+    <div class="card reveal"><span class="tag part">Should</span><h3>Вторая волна</h3><p>Бот в Telegram · автораскладка по папкам · доступ для близкого человека · подключение почты, календаря и облака по желанию.</p></div>
     <div class="card reveal"><span class="tag no">Won’t (пока)</span><h3>Не делаем в MVP</h3><p>Полный доступ к почте по умолчанию · бот как единственный интерфейс · хранение паспорта, карт и паролей (57 %, 49 % и 52 % не передали бы).</p></div>
   </div>
   <div class="cards" style="margin-top:16px">
@@ -296,7 +339,7 @@ function fresh(){
        body:"Сертификат профилактических прививок.\nПоследняя ревакцинация: "+fmt(plus(-400))+".",keys:"прививки сертификат здоровье врач вакцина",remind:false}
     ],
     log:["Сохранён «Сертификат прививок» — из Telegram, вы подтвердили","Сохранена «Справка в бассейн — Маша» — из MAX, вы подтвердили","Напоминание о справке поставлено — вы подтвердили"],
-    pending:null,query:"",openId:null};
+    pending:null,query:"",openId:null,mode:"app",chat:{max:null,tg:null}};
 }
 fresh();
 const INCOMING={id:"osago",title:"Полис ОСАГО",folder:"Автомобиль",src:"MAX, чат «Страховая „Пример“»",off:false,due:plus(30),dueLabel:"полис действует до",
@@ -310,7 +353,9 @@ const SCEN=[
  {k:"search",t:"Найти документ своими словами",s:"«справка ребёнка» — за секунды",h:"P3"},
  {k:"offline",t:"Без интернета",s:"Выбранные документы открываются офлайн",h:"P5"},
  {k:"stored",t:"Что хранится",s:"Список всего, журнал действий, удалить всё",h:"B1"},
- {k:"settings",t:"Подключения по желанию",s:"Почта, календарь, облако, близкий человек",h:"P4 · P6"}
+ {k:"settings",t:"Подключения по желанию",s:"Почта, календарь, облако, близкий человек",h:"P4 · P6"},
+ {k:"max",t:"Бот в MAX",s:"Переслать, найти, получить напоминание в чате",h:"B2 · канал"},
+ {k:"tg",t:"Бот в Telegram",s:"Тот же помощник, второй мессенджер",h:"B2 · канал"}
 ];
 const WHY={
  welcome:{tag:"B1 · доверие",t:"Сначала — граница доступа",p:"Первый экран объясняет, что помощник видит только присланное вами. В интервью полный доступ к почте не дал бы никто; в опросах на уровни 0–1 согласны 71 % (Pathway) и 60 % (Fastuna).",ev:[["Готовы дать только присланное или ничего — Pathway","71 %"],["То же — Fastuna","60 %"],["Готовы дать всю почту и файлы","6–13 %"],["«Ничего не делает без подтверждения» — фактор доверия № 1","36 %"]],q:"«Ну смотри, если мне нужно, я сама перешлю. В почту лезть не надо» — интервью"},
@@ -318,7 +363,9 @@ const WHY={
  search:{tag:"P3 · поиск",t:"Поиск по смыслу, а не по имени файла",p:"Человек помнит, что это «справка ребёнка в бассейн», а не «IMG_2231.jpg». Помощник ищет по содержанию и подсвечивает фрагмент.",ev:[["Не могли быстро найти — Pathway / Fastuna","58 / 49 %"],["Искали дольше 5 минут или не нашли","25 / 23 %"],["«Находит по моим словам» — в тройке важных","45 / 34 %"],["Kano: привлекательная, Better","0,58"]],q:"Самая сильная «радующая» функция по Kano."},
  offline:{tag:"P5 · офлайн",t:"Документы под рукой там, где нет связи",p:"В поликлинике, на парковке, в поездке. Отмеченные документы хранятся на устройстве и открываются без сети. Переключите значок сети в статус-баре.",ev:[["Документ был нужен без интернета — Pathway / Fastuna","38 / 48 %"],["«Открывается без интернета» — возможность № 1","57 / 37 %"],["Без неё не стали бы пользоваться (Fastuna)","31 %"],["Kano: Must + One-dimensional","38 %"]],q:"Единственная функция с заметным Worse (−0,44): её отсутствие раздражает."},
  stored:{tag:"B1 · прозрачность",t:"Видно всё, что хранится, — и можно всё удалить",p:"Экран «Что хранится» показывает каждый документ, источник и журнал действий помощника. Удаление — одним действием, с подтверждением.",ev:[["«Показывает список и даёт удалить» — в тройке важных (Pathway)","43 %"],["Без этого не стали бы пользоваться (Fastuna)","24 %"],["Не передали бы паспорт / пароли / карты","57 / 52 / 49 %"],["«Видно журнал действий» — фактор доверия","17 %"]],q:"Прозрачность — условие входа, а не дополнительная функция."},
- settings:{tag:"P4 · P6 · опции",t:"Больше возможностей — только по желанию",p:"Почта, календарь и облако по умолчанию выключены. Гипотеза «важное тонет в почте» не подтвердилась, поэтому почта — опция. Доступ для близкого — для семейных администраторов (58 % ведут не только свои дела).",ev:[["Почта среди мест хранения — Pathway / Fastuna","15 / 26 %"],["«Письмо потерялось» за 3 месяца","27 / 39 %"],["Ведут дела не только свои (Pathway)","58 %"],["Проблемы поиска и сроков у них чаще на","+13 п. п."]],q:"Формулировка согласована с заказчиком: «при желании можно подключить свою почту, привычный календарь и облако»."}
+ settings:{tag:"P4 · P6 · опции",t:"Больше возможностей — только по желанию",p:"Почта, календарь и облако по умолчанию выключены. Гипотеза «важное тонет в почте» не подтвердилась, поэтому почта — опция. Доступ для близкого — для семейных администраторов (58 % ведут не только свои дела).",ev:[["Почта среди мест хранения — Pathway / Fastuna","15 / 26 %"],["«Письмо потерялось» за 3 месяца","27 / 39 %"],["Ведут дела не только свои (Pathway)","58 %"],["Проблемы поиска и сроков у них чаще на","+13 п. п."]],q:"Формулировка согласована с заказчиком: «при желании можно подключить свою почту, привычный календарь и облако»."},
+ max:{tag:"B2 · канал · MAX",t:"Бот в MAX — быстрый вход, а не второе хранилище",p:"Бот принимает пересланные документы, находит их по словам и присылает напоминания с кнопками. Хранилище одно: всё, что пришло через бота, видно в приложении. MAX — первый мессенджер по опросу, поэтому бот в нём запускаем первым.",ev:[["Основной мессенджер MAX — Fastuna / Pathway","45 / 49 %"],["Если в мессенджере, то в MAX (Fastuna)","33 %"],["Хотят только бота как единственный интерфейс","8–14 %"],["В мессенджере не пользовались бы","31 %"]],q:"Вывод: приложение — основной интерфейс; боты в MAX и Telegram — входные точки и канал напоминаний."},
+ tg:{tag:"B2 · канал · Telegram",t:"Бот в Telegram — для тех, кто живёт в нём",p:"Тот же сценарий в Telegram. Он второй по выбору для помощника и первый у активных пользователей ИИ, но у 85 % пользователей Telegram в выборке работает только с VPN — поэтому это второй канал после MAX.",ev:[["Если в мессенджере, то в Telegram (Fastuna)","17 %"],["Основной мессенджер Telegram — Fastuna / Pathway","22 / 18 %"],["Telegram работает только с VPN (Pathway)","85 %"],["Намерение попробовать у «telegram-основных»","38 %"]],q:"Риск канала: блокировки и VPN. Поэтому критичное (напоминания, офлайн) не должно зависеть только от Telegram."}
 };
 let scenK="welcome";
 function renderScen(){
@@ -334,6 +381,8 @@ function setScen(k){scenK=k;renderScen();renderWhy(k)}
 function runScen(k){
   if(k==="reset"){fresh();setScen("welcome");render();return}
   setScen(k);
+  if(k==="max"||k==="tg"){S.mode=k;render();return}
+  S.mode="app";
   if(k==="welcome"){S.view="welcome"}
   else if(k==="share"){S.view="chat";S.online=true}
   else if(k==="search"){S.view="app";S.tab="search";S.query="";S.online=true}
@@ -349,7 +398,10 @@ function sbar(){
   const h=new Date();const tm=String(h.getHours()).padStart(2,"0")+":"+String(h.getMinutes()).padStart(2,"0");
   return `<div class="sbar"><span>${tm}</span><span class="isl"></span><span class="net" id="net" title="Переключить сеть">${S.online?"📶 5G":"<span class='off'>✈︎ Нет сети</span>"} 🔋</span></div>`;
 }
+function renderModes(){document.querySelectorAll("#modes button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===S.mode);b.onclick=()=>{if(b.dataset.m==="app"){S.mode="app";if(S.view==="welcome")S.view="app";setScen("welcome");scenK="";renderScen();renderWhy(S.tab==="stored"?"stored":"share");render()}else runScen(b.dataset.m)}})}
 function render(){
+  renderModes();
+  if(S.mode!=="app"){$s().innerHTML=sbar()+botView();bindBot();document.getElementById("net").onclick=()=>{S.online=!S.online;render()};return}
   let v="";
   if(S.view==="welcome")v=welcome();
   else if(S.view==="chat")v=chat();
@@ -537,6 +589,52 @@ function act(a,b){
   if(a==="mv"){const d=S.docs.find(x=>x.id===S.openId);d.folder=b.dataset.f;closeSheets();render();toast("Перенесено. Запомню на будущее");return}
   if(a==="sharefam"){sheet(`<h5>Показать близкому</h5><p>Близкий увидит только этот документ и его срок. Доступ можно отозвать.</p><div class="share-row"><div class="ap"><i>👩</i>Жена</div><div class="ap"><i>👨</i>Муж</div><div class="ap"><i>👵</i>Мама</div></div><button class="pbtn" data-a="cancel">Готово</button>`);return}
 }
+
+/* ---------- боты в MAX и Telegram ---------- */
+const BOTN={max:{name:"Дело — помощник",sub:"бот · MAX",cls:"m-max"},tg:{name:"Дело — помощник",sub:"бот · Telegram",cls:"m-tg"}};
+const now=()=>{const h=new Date();return String(h.getHours()).padStart(2,"0")+":"+String(h.getMinutes()).padStart(2,"0")};
+function chatInit(m){
+  if(S.chat[m])return;
+  S.chat[m]=[{from:"bot",html:"Привет! Я сохраню документ и напомню о сроке.<br><br>• Перешлите сюда файл, фото или сообщение.<br>• Напишите своими словами, что найти.<br>• Я вижу только то, что вы прислали, и ничего не делаю без вашего «Да».",kb:[[["📎 Переслать полис (пример)","send"]],[["🔎 Найти справку","find"],["📂 Что хранится","list"]]]}];
+}
+function botView(){
+  const m=S.mode;chatInit(m);const B=BOTN[m];
+  const msgs=S.chat[m].map((x,i)=>`<div class="bm ${x.from==="me"?"me":""}">${x.html}${x.kb&&i===S.chat[m].length-1?`<div class="kb">${x.kb.map(r=>`<div class="r">${r.map(b=>`<button data-b="${b[1]}">${b[0]}</button>`).join("")}</div>`).join("")}</div>`:""}<div class="t">${x.t||now()}${x.from==="me"?" ✓✓":""}</div></div>`).join("");
+  return `<div class="bot ${B.cls}"><div class="bh"><span style="font-size:20px;cursor:pointer" data-b="toapp">‹</span><div class="bav">Д</div><div style="flex:1"><b>${B.name}</b><small>${B.sub}</small></div><span style="font-size:18px;opacity:.6">⋮</span></div>
+  ${m==="tg"?'<div class="vpn">В выборке у 85 % пользователей Telegram работает только с VPN — критичное дублируется в приложении</div>':""}
+  <div class="ms" id="ms">${msgs}</div>
+  <div class="sug">${[["📎 Переслать полис","send"],["🔎 найди справку Маши","find"],["⏰ Показать напоминание","rem"],["📂 Что хранится","list"],["📱 Открыть приложение","toapp"]].map(b=>`<button data-b="${b[1]}">${b[0]}</button>`).join("")}</div>
+  <div class="inp"><button data-b="send" title="Прикрепить">📎</button><div class="f">Сообщение</div><button data-b="find">➤</button></div></div>`;
+}
+function push(m,from,html,kb){S.chat[m].push({from,html,kb,t:now()})}
+function botAct(a){
+  const m=S.mode;chatInit(m);
+  if(a==="toapp"){S.mode="app";if(S.view==="welcome")S.view="app";S.tab="home";S.openId=null;setScen("share");render();toast("Открыто приложение: то же хранилище");return}
+  if(a==="send"){push(m,"me",'<div class="fl"><i>PDF</i><span><b>Полис_ОСАГО_ОБРАЗЕЦ.pdf</b><br><small style="opacity:.7">Переслано из чата «Страховая „Пример“»</small></span></div>');render();
+    setTimeout(()=>{push(m,"bot",`Это <b>Полис ОСАГО</b>. Положу в папку 🚗 Автомобиль.<br><br>Нашёл срок: <b>полис действует до ${fmt(INCOMING.due)}</b><br><i style="opacity:.75">«${INCOMING.quote}»</i><br><br>Сохранить и напомнить?`,[[["🔔 За 7 дней","rem7"],["За 1 день","rem1"]],[["Только сохранить","save"],["Не сохранять","nosave"]]]);render()},700);return}
+  if(a==="rem7"||a==="rem1"||a==="save"){
+    if(!S.docs.find(d=>d.id==="osago")){const d=Object.assign({},INCOMING);d.remind=a!=="save";d.src=(m==="max"?"MAX":"Telegram")+", бот";S.docs.push(d);S.log.push("Сохранён «Полис ОСАГО» через бота в "+(m==="max"?"MAX":"Telegram")+" — вы подтвердили")}
+    push(m,"me",a==="save"?"Только сохранить":(a==="rem7"?"🔔 За 7 дней":"За 1 день"));
+    push(m,"bot",a==="save"?"Сохранено в 🚗 Автомобиль. Документ виден и в приложении.":`Готово. Напомню ${a==="rem7"?"за 7 дней":"за 1 день"} до ${fmt(INCOMING.due)}. Сохранено в 🚗 Автомобиль — документ виден и в приложении.`,[[["📱 Открыть в приложении","toapp"],["⤓ Сделать доступным офлайн","off"]]]);render();return}
+  if(a==="nosave"){push(m,"me","Не сохранять");push(m,"bot","Хорошо, ничего не сохранил. Файл у меня не остаётся.");render();return}
+  if(a==="off"){const d=S.docs.find(x=>x.id==="osago");if(d)d.off=true;push(m,"me","⤓ Сделать доступным офлайн");push(m,"bot","Полис будет открываться в приложении без интернета.");render();return}
+  if(a==="find"){push(m,"me","найди справку Маши");const d=S.docs.find(x=>x.id==="kid");
+    setTimeout(()=>{push(m,"bot",d?`Нашёл за 0,4 с:<br><br>📄 <b>${d.title}</b><br>🎒 Дети · ${d.src}<br>Действует до <b>${fmt(d.due)}</b> — через ${daysTo(d.due)} дн.`:"Такой документ не нашёл. Перешлите его — я сохраню.",d?[[["Открыть","openkid"],["Переслать в чат «Родители 3Б»","fwd"]]]:null);render()},500);render();return}
+  if(a==="openkid"){S.mode="app";S.view="app";S.openId="kid";setScen("search");render();return}
+  if(a==="fwd"){push(m,"me","Переслать в чат «Родители 3Б»");push(m,"bot","Перед отправкой покажу, что именно уйдёт: 1 файл «Справка в бассейн — Маша». Отправить?",[[["Отправить","sent"],["Отмена","cancel"]]]);render();return}
+  if(a==="sent"){push(m,"me","Отправить");push(m,"bot","Отправлено в «Родители 3Б».");render();return}
+  if(a==="cancel"){push(m,"me","Отмена");push(m,"bot","Отменил, ничего не отправлено.");render();return}
+  if(a==="rem"){const d=docsSorted()[0];if(!d){push(m,"bot","Сроков нет.");render();return}
+    push(m,"bot",`⏰ <b>Напоминание</b><br>${d.title}: ${d.dueLabel} <b>${fmt(d.due)}</b> — через ${daysTo(d.due)} дн.`,[[["✅ Сделано","done"],["Отложить на день","snooze"]],[["📄 Открыть документ","opendue"]]]);render();return}
+  if(a==="done"){push(m,"me","✅ Сделано");push(m,"bot","Отметил как сделанное. Отличная работа!");S.log.push("Срок отмечен «сделано» в боте");render();return}
+  if(a==="snooze"){push(m,"me","Отложить на день");push(m,"bot","Напомню завтра в это же время.");render();return}
+  if(a==="opendue"){const d=docsSorted()[0];S.mode="app";S.view="app";S.openId=d?d.id:null;render();return}
+  if(a==="list"){push(m,"me","📂 Что хранится");push(m,"bot",`Храню только то, что вы прислали — <b>${S.docs.length}</b> док.:<br>${S.docs.map(d=>"• "+d.title).join("<br>")}<br><br>Почта и переписка не подключены.`,[[["Удалить всё","delall"],["📱 Открыть список в приложении","tostored"]]]);render();return}
+  if(a==="tostored"){S.mode="app";S.view="app";S.tab="stored";S.openId=null;setScen("stored");render();return}
+  if(a==="delall"){push(m,"me","Удалить всё");push(m,"bot",`Удалить все ${S.docs.length} документов и напоминания? Это нельзя отменить.`,[[["Да, удалить всё","delyes"],["Отмена","cancel"]]]);render();return}
+  if(a==="delyes"){S.docs=[];S.log.push("Удалено всё через бота — вы подтвердили");push(m,"me","Да, удалить всё");push(m,"bot","Всё удалено. Хранилище пустое.");render();return}
+}
+function bindBot(){$s().querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>botAct(b.dataset.b));const ms=document.getElementById("ms");if(ms)ms.scrollTop=ms.scrollHeight}
 /* ---------- старт ---------- */
 renderScen();renderWhy("welcome");render();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll&&e.target.closest("section")&&e.target.closest("section").querySelectorAll(".card").forEach(c=>c.classList.add("in"))}}),{threshold:.15});
