@@ -140,6 +140,7 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.06;letter-spacing:-.03em;margi
 .app{flex:1;overflow-y:auto;padding:4px 16px 12px}
 .apph{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
 .apph h2{font-size:26px;margin:0;letter-spacing:-.5px}
+.screen .app h2{font-size:24px;line-height:1.15;letter-spacing:-.4px}.screen .app h3{font-size:18px;line-height:1.25}
 .back{color:#2d3550;font-size:14px;display:flex;gap:6px;align-items:center;margin:6px 0}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:6px 0 10px}
 .chip{border:1px solid #dfe5f0;border-radius:16px;padding:4px 11px;font-size:12px;white-space:nowrap;color:#3d4766;background:#fff}
@@ -193,16 +194,19 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.06;letter-spacing:-.03em;margi
 .screen{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Manrope,sans-serif}
 .ava{background:conic-gradient(from 210deg,#21A038,#19D3B3,#B8F35A,#21A038);color:#04110a}
 .msg.me{background:#dcf5c8}
-.sb .status{background:linear-gradient(120deg,#0B8F3A,#21A038 55%,#19D3B3);color:#fff}
-.sb .app{background:linear-gradient(180deg,#21A038 0,#1DA651 62px,#F1FAF3 62px,#fff 260px);padding-top:6px}
-.sb .app>.apph h2,.sb .app>.back{color:#fff}
-.sb .app>.apph .chip{background:rgba(255,255,255,.22);color:#fff;border-color:transparent}
-.sb .app>.apph{margin:0 0 14px}
-.sb .app>.back{margin:4px 0 12px;font-weight:600}
+.sb .status{background:var(--sbg);color:#fff}
+.sb{--sbg:linear-gradient(90deg,#108A3E 0%,#21A038 55%,#2FBF7A 100%)}
+.sb .app{background:linear-gradient(180deg,#EEF8F1 0,#F7FBF8 220px);padding-top:12px}
+.sbbar{flex:none;background:var(--sbg);color:#fff;padding:2px 16px 14px;border-radius:0 0 18px 18px;box-shadow:0 6px 16px -8px rgba(16,138,62,.55)}
+.sbbar .back{color:rgba(255,255,255,.92);margin:2px 0 4px;font-weight:600;font-size:13.5px}
+.sbbar .apph{margin:2px 0 0}.sbbar .apph h2{color:#fff;font-size:24px}
+.sbbar .chip{background:rgba(255,255,255,.2);color:#fff;border-color:transparent}
 .sb .tabbar div.on i{color:#21A038}
 .sb .card.blue{background:#EAF7EE;border-color:#BFE6CB}
 .sb .ev{border-color:#21A038;background:#EAF7EE}
-.sbh{background:linear-gradient(120deg,#0B8F3A,#21A038 55%,#19D3B3);color:#fff;border-bottom:0}
+.sbh{background:var(--sbg);color:#fff;border-bottom:0;border-radius:0 0 18px 18px;box-shadow:0 6px 16px -8px rgba(16,138,62,.55);position:relative;z-index:1}
+.sbh>div:last-child{min-width:0}
+.sbh small{display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sbh small{color:rgba(255,255,255,.85)!important}
 .sbava{background:#fff!important;color:#21A038!important;font-weight:800}
 .chat.app{background:linear-gradient(180deg,#F1FAF3,#E6F6EA)}
@@ -473,7 +477,7 @@ function render(){
  document.getElementById('lblL').textContent=ch==='app'?'Помощник в приложении':'Бот в мессенджере'; document.getElementById('capL').textContent=ch==='app'?'Приложение DELAI · помощник внутри приложения':(ch==='max'?'MAX':'Telegram')+' · бот DELAI';
  const cs=document.getElementById('chatScreen'); cs.className='screen'+(ch==='app'?' sb':'');
  cs.innerHTML=ch==='app'?`<div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>${pill}
- <div class="chathead sbh"><span style="font-size:22px">‹</span><div class="ava sbava">Д</div><div><b>Помощник «Дело»</b><small>в Едином приложении · видит только присланное</small></div></div>`:`<div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>${pill}
+ <div class="chathead sbh"><span style="font-size:22px">‹</span><div class="ava sbava">Д</div><div><b>Помощник «Дело»</b><small>видит только присланное</small></div></div>`:`<div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>${pill}
  <div class="chathead"><span style="color:#1f6bff;font-size:22px">‹</span><div class="ava">D<i>✦</i></div><div><b>DELAI</b><small>бот · видит только присланное</small></div></div>`;
  cs.innerHTML+=`
  <div class="chat ${ch}" id="chat">${s.chat.slice(0,shown).map((m,i)=>chatMsg(m,i,i===lastBtn&&s.chat[i].btns)).join('')}</div>
@@ -484,6 +488,7 @@ function render(){
  const nm=ch==='max'?'MAX':'Telegram';
  document.getElementById('lblR').textContent=ch==='app'?'Приложение':'Мини-приложение в '+nm;
  document.getElementById('capR').textContent=ch==='app'?'Единое приложение DELAI · Почта · Диск · Поиск · Календарь':'Мини-приложение DELAI в '+nm+' · без установки';
+ if(ch==='app'){const ap=A.querySelector('.app');const f=ap&&ap.firstElementChild;if(f&&(f.classList.contains('back')||f.classList.contains('apph'))){const bar=document.createElement('div');bar.className='sbbar';ap.parentNode.insertBefore(bar,ap);bar.appendChild(f);const n=ap.firstElementChild;if(f.classList.contains('back')&&n&&n.tagName==='H3'){n.style.cssText='margin:2px 0 0;color:#fff;font-size:19px;line-height:1.25';bar.appendChild(n)}}}
  if(ch!=='app'){const isl=A.querySelector('.island');if(isl)isl.insertAdjacentHTML('afterend',`<div class="mah"><span class="x">✕ Закрыть</span><b>DELAI<small>мини-приложение · ${nm}</small></b><span class="dots">⋯</span></div>`);
   const tb=A.querySelector('.tabbar');if(tb)tb.outerHTML=`<div class="mab"><div class="mabtn">Открыть в приложении Сбера ↗</div></div>`;
   const t=A.querySelector('.toast');if(t)t.textContent='Открыто в мини-приложении '+nm;}
