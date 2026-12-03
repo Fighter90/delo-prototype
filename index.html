@@ -99,7 +99,7 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.06;letter-spacing:-.03em;margi
 .chg div.new{border-color:rgba(33,160,56,.5);background:rgba(33,160,56,.12)}
 .chg div.new b{color:var(--lime)}
 .mos{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
-.mos.m{background:var(--g);color:#03140b}.mos.s{background:#2a6bd6;color:#fff}.mos.c{background:var(--amber);color:#2b1a00}
+.mos.m{background:var(--g);color:#03140b}.mos.s{background:#2a6bd6;color:#fff}.mos.c{background:var(--amber);color:#2b1a00}.mos.h{background:#7b5cff;color:#fff}
 .ctrl{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .ctrl button{background:var(--glass2);color:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font:600 13.5px Manrope,sans-serif;cursor:pointer;min-height:40px}
 .why p{font-size:13px;color:var(--mut)}
@@ -278,7 +278,7 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.06;letter-spacing:-.03em;margi
 .try{margin-top:auto;align-self:flex-start;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 13px Manrope,sans-serif;cursor:pointer;min-height:40px}
 </style>
 <section class="band" id="cases-sec"><div class="wrap">
-<h2 id="cases-h">Концепт DELAI → прототип v5</h2><p class="sub">Все шесть сценариев заказчика сохранены и доработаны по данным; добавлены два новых — «Что хранится» и «Семья».</p>
+<h2 id="cases-h">Концепт DELAI → прототип v5</h2><p class="sub">Все шесть сценариев заказчика сохранены и доработаны по данным; добавлены два новых — «Что хранится» и «Семья» — и три гипотезы из разбора Muse («Платежи», «Подготовка», «Поездка»), которые проверим во второй волне опросов.</p>
 <div class="cases" id="cases"></div>
 </div></section>
 <style>
@@ -288,6 +288,26 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.06;letter-spacing:-.03em;margi
 .p .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(33,160,56,.18);color:var(--lime);font-weight:800;margin-bottom:12px}
 .p h3{margin:0 0 6px;font-size:19px}.p p{margin:0;color:var(--mut);font-size:14.5px}
 .p small{display:block;margin-top:10px;color:#c9dbcf;font-size:13px}
+</style>
+<section class="band" id="muse"><div class="wrap">
+<h2>Что взяли у Muse и от чего отказались</h2><p class="sub">Muse — агент с полным доступом к почте и сайтам. По нашим данным полный доступ готовы дать 6–13 %, поэтому берём только то, что стыкуется с болью «документ + срок» и не требует доступа к почте. Новое помечено как гипотеза: проверим во второй волне.</p>
+<div class="mt"><div class="mh"><span>Функция Muse</span><span>Решение</span><span>На что опираемся</span><span>Волна 2: что спросить</span></div>
+<div class="mr"><b>Счета, подписки, списания</b><span class="d y">Взяли узко → «Платежи»</span><span>Финансы и подписки — 58 %, ЖКХ — 54 %, пропуск оплаты — 17 %</span><span>Разрешили бы брать подписки из выписки Сбера?</span></div>
+<div class="mr"><b>Напоминания и подготовка</b><span class="d y">Взяли → «Подготовка»</span><span>Документ нужен без интернета — 38–49 %; здоровье и дети — 44–52 %</span><span>Ценнее ли подготовка документов, чем обычное напоминание?</span></div>
+<div class="mr"><b>Поездки</b><span class="d y">Взяли документную часть → «Поездка»</span><span>Поездки — 23 %; «Билеты и брони» первым — 22 %</span><span>Как часто нужен пакет документов поездки офлайн?</span></div>
+<div class="mr"><b>Сводка почты, пропущенные письма</b><span class="d n">Не берём в MVP</span><span>P4 «важное тонет в почте» не подтверждена; полный доступ — 6–13 %</span><span>—</span></div>
+<div class="mr"><b>Слежка за ценами</b><span class="d q">Вне рамки, не проверяли</span><span>В анкетах и интервью вопроса не было</span><span>Поручили бы помощнику следить за ценами?</span></div>
+<div class="mr"><b>Лента новостей</b><span class="d q">Вне рамки, не проверяли</span><span>В анкетах и интервью вопроса не было</span><span>Нужна ли подборка новостей в этом же помощнике?</span></div>
+<div class="mr"><b>Дела на сайтах (агент заполняет формы)</b><span class="d n">Не в MVP, Later</span><span>32 % никому не доверяют документы; условие — «ничего без "да"»</span><span>Доверили бы заполнить форму данными из документа с подтверждением каждого поля?</span></div>
+</div></div></section>
+<style>
+.mt{margin-top:22px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--glass)}
+.mh,.mr{display:grid;grid-template-columns:1.1fr .9fr 1.4fr 1.4fr;gap:14px;padding:12px 18px;align-items:start}
+.mh{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);border-bottom:1px solid var(--line)}
+.mr{border-bottom:1px solid var(--line);font-size:14px}.mr:last-child{border-bottom:0}.mr span{color:var(--mut)}
+.mr .d{font-weight:800;font-size:12.5px;border-radius:999px;padding:4px 10px;justify-self:start}
+.d.y{background:rgba(33,160,56,.2);color:#7CF0A0!important}.d.n{background:rgba(232,96,79,.18);color:#FF9C8C!important}.d.q{background:rgba(123,92,255,.22);color:#C7B8FF!important}
+@media(max-width:900px){.mh{display:none}.mr{grid-template-columns:1fr}}
 </style>
 <section class="band" id="trust"><div class="wrap">
 <h2>Шесть принципов, на которых построен v5</h2><p class="sub">Из отчёта RADAR: ИИ люди принимают только как контролируемую помощь. Из опросов: фактор доверия № 1 — «ничего не делает без моего подтверждения».</p>
@@ -327,7 +347,7 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.06;letter-spacing:-.03em;margi
 <section class="band" id="plan"><div class="wrap">
 <h2>Что дальше</h2><p class="sub">Рекомендация заказчику: не «ассистент в переписке с доступом к почте», а «Дело» — приложение + бот MAX, только присланное.</p>
 <div class="rm">
-<div class="r now"><div class="w">Now · дек 2026 — янв 2027</div><h3>Проверка удобства</h3><ul><li>Юзабилити-тест v5 (5–8 чел.)</li><li>Дневник 7 дней</li><li>PSM по сырым данным Fastuna</li></ul><div class="c">≥ 4 из 5 задач у ≥ 80 %</div></div>
+<div class="r now"><div class="w">Now · дек 2026 — янв 2027</div><h3>Проверка удобства</h3><ul><li>Юзабилити-тест v5 (5–8 чел.)</li><li>Дневник 7 дней</li><li>Волна 2 опросов: «Платежи», «Подготовка», «Поездка», цены и новости</li></ul><div class="c">≥ 4 из 5 задач у ≥ 80 %</div></div>
 <div class="r"><div class="w">Next · I кв. 2027</div><h3>MVP и бета</h3><ul><li>Приложение + бот MAX</li><li>Поиск, срок, офлайн, «Что хранится»</li><li>Закрытая бета 1–2 тыс.</li></ul><div class="c">Активация ≥ 40 %; W4 ≥ 25 %</div></div>
 <div class="r"><div class="w">Next · II кв. 2027</div><h3>Расширение</h3><ul><li>Бот Telegram</li><li>Автопапки, «Показать близкому»</li><li>Пилот с контролем</li></ul><div class="c">Δ оттока ≥ 0,11 п. п./мес</div></div>
 <div class="r"><div class="w">Later · III–IV кв. 2027</div><h3>Масштаб</h3><ul><li>Почта, календарь, облако по желанию</li><li>СберПрайм</li><li>Решение о масштабе</li></ul><div class="c">K5 ≥ 1; NSM ≥ 2 срока/мес</div></div>
@@ -437,7 +457,40 @@ const S=[
  ],
  app:['fam0','fam1'],
  ev:[['Ведут дела не только свои (Pathway / Fastuna)','58 / 61 %'],['Проблемы поиска и сроков: семья / остальные','76 / 64 %'],['Интерес: семья / остальные','63 / 45 %'],['RADAR: «семейно координирующие» — дети, врачи, справки','режим планирования']],
- was:'— (нет в концепте DELAI)',now:'Ядро MVP — семейный администратор; «Показать близкому» один документ на срок; семейное пространство — после MVP'}
+ was:'— (нет в концепте DELAI)',now:'Ядро MVP — семейный администратор; «Показать близкому» один документ на срок; семейное пространство — после MVP'},
+{id:'pay',n:'09',name:'Платежи',sub:'Квитанция → срок оплаты → платёж в СберБанк Онлайн',mos:'h',src:'muse',
+ chat:[
+  {k:'day',t:'Сегодня'},
+  {k:'fwd',from:'УК «Дом-Сервис»',t:'Квитанция ЖКХ за ноябрь 2026. ОБРАЗЕЦ.',file:['Квитанция_ЖКХ_ноябрь.pdf','PDF · 0,3 МБ'],time:'11:05'},
+  {k:'me',t:'Когда платить?',time:'11:05'},
+  {k:'bot',t:'Нашёл в квитанции:',quote:'«Оплатить до 10.12.2026» · 4 870,35 ₽',extra:'Напомнить 9 декабря и подготовить платёж по реквизитам из квитанции? Оплату подтверждаете только вы — в СберБанк Онлайн.',btns:[['Да, напомнить и подготовить','pri'],['Только напомнить','ghost']],time:'11:06'},
+  {k:'bot',t:'Готово ✅ Напомню 9 декабря в 10:00. Черновик платежа с реквизитами — в СберБанк Онлайн, отправите сами. Подписки видны в «Платежах», если вы разрешили брать их из выписки.',link:'Открыть «Платежи» →',time:'11:06'}
+ ],
+ app:['pay0','pay1'],
+ ev:[['Финансы и подписки требуют внимания (Fastuna)','58 %'],['ЖКХ: платежи, счётчики','54 %'],['Пропустили или задержали оплату за 3 мес.','17 %'],['Переслали бы первым «Кредиты и платежи»','19 %']],
+ was:'Muse сам читает почту, находит счета, подписки и «странные списания»',now:'Без доступа к почте: срок оплаты — из присланной квитанции с цитатой; платёж — черновик в СберБанк Онлайн, подтверждает пользователь; подписки — из выписки банка только с согласия. Проверить в волне 2: интерес и готовность разрешить выписку'},
+{id:'prep',n:'10',name:'Подготовка',sub:'Накануне визита — нужные документы офлайн',mos:'h',src:'muse',
+ chat:[
+  {k:'day',t:'Вчера'},
+  {k:'fwd',from:'Поликлиника № 7',t:'Запись: педиатр, 04.12 в 10:30, каб. 214. При себе: полис ОМС, направление.',time:'18:20'},
+  {k:'day',t:'Сегодня'},
+  {k:'bot',t:'Завтра в 10:30 — педиатр, Маша. В записи сказано взять:',quote:'«При себе: полис ОМС, направление»',extra:'Полис и направление уже в «Дети · Маша». Сделать их доступными без интернета и напомнить в 9:30?',btns:[['Да, подготовить','pri'],['Не нужно','ghost']],time:'20:00'},
+  {k:'bot',t:'Готово ✅ 2 документа откроются без сети. Напомню завтра в 9:30 — со ссылкой на них.',link:'Открыть подготовку к визиту →',time:'20:00'}
+ ],
+ app:['prep0','prep1'],
+ ev:[['Документ нужен там, где нет интернета (Pathway / Fastuna)','38 / 49 %'],['Здоровье своё / близких / дети — требуют внимания','52 / 45 / 44 %'],['Пропустили приём у врача за 3 мес.','11 %'],['Переслали бы первым «Расписания и записи»','38 %']],
+ was:'Muse напоминает о событиях и помогает «заранее подготовиться»',now:'Подготовка = документы: из записи берётся список «при себе», нужные файлы становятся офлайн до визита; напоминание со ссылкой. Проверить в волне 2: ценность подготовки по сравнению с обычным напоминанием'},
+{id:'trip',n:'11',name:'Поездка',sub:'Билеты, бронь и страховка — одним пакетом офлайн',mos:'h',src:'muse',
+ chat:[
+  {k:'day',t:'Сегодня'},
+  {k:'fwd',from:'РЖД',t:'Электронный билет Москва — Казань, 19.12, 07:45, вагон 5. ОБРАЗЕЦ.',file:['Билет_Казань.pdf','PDF · 0,2 МБ'],time:'13:40'},
+  {k:'me',t:'Это к поездке в Казань, там ещё отель и страховка',time:'13:41'},
+  {k:'bot',t:'Нашёл у вас бронь отеля и полис ВЗР за эти даты. Собрать поездку?',quote:'«Казань · 19–21 декабря» — 3 документа',extra:'Всё будет доступно без интернета; напомню взять паспорт накануне.',btns:[['Собрать поездку','pri'],['Не нужно','ghost']],time:'13:41'},
+  {k:'bot',t:'Собрал ✅ «Казань · 19–21 декабря»: билет, бронь, страховка — офлайн. Напомню 18 декабря в 20:00.',link:'Открыть поездку →',time:'13:42'}
+ ],
+ app:['trip0','trip1'],
+ ev:[['Поездки требуют внимания (Fastuna)','23 %'],['Переслали бы первым «Билеты и брони»','22 %'],['Документ нужен без интернета (Fastuna)','49 %'],['Офлайн — главная функция (Kano, Pathway)','57 %']],
+ was:'Muse ищет рейсы и отели под бюджет и планирует маршрут',now:'Только документная часть: билеты, бронь и страховка — одним пакетом офлайн, с напоминанием. Поиск рейсов и отелей — не наша задача. Проверить в волне 2: доля поездок в «первом пересланном»'}
 ];
 const APP={
 cal0:()=>calView(false),cal1:()=>calView(true),
@@ -447,7 +500,10 @@ dig0:()=>digView(false),dig1:()=>digView(true),
 tick0:()=>tickView(false),tick1:()=>tickView(true),
 dr0:()=>drView(false),dr1:()=>drView(true),
 ctl0:()=>ctlView(false),ctl1:()=>ctlView(true),
-fam0:()=>famView(false),fam1:()=>famView(true)};
+fam0:()=>famView(false),fam1:()=>famView(true),
+pay0:()=>payView(false),pay1:()=>payView(true),
+prep0:()=>prepView(false),prep1:()=>prepView(true),
+trip0:()=>tripView(false),trip1:()=>tripView(true)};
 let cur=0,step=0,ch='max';
 const nav=document.getElementById('nav');
 function renderNav(){nav.innerHTML=S.map((s,i)=>`<button class="tab ${i===cur?'on':''}" onclick="go(${i})"><span>${s.n}</span>${s.name}</button>`).join('');
@@ -541,14 +597,29 @@ function famView(d){return frame(`<div class="back">‹ Мои простран�
 <div class="doc"><div class="ic">PDF</div><div><b style="font-size:12.5px">Справка для бассейна</b><p>до 07.12.2026 · напоминание 30.11</p></div><span class="ok">✓</span></div>
 <div class="doc"><div class="ic">PDF</div><div><b style="font-size:12.5px">Расписание кружков</b><p>обновлено 01.11</p></div></div>
 ${d?`<div class="card blue"><h4>Показано: Олег</h4><p>Только «Справка для бассейна» · до 10.11 · <span class="lnk">Отозвать</span></p></div>`:`<div class="card"><p>Документы видите только вы. Можно показать один документ близкому на срок.</p></div>`}`,'Диск')}
+function payView(d){return frame(`<div class="back">‹ Платежи и сроки</div><div class="hero" style="background:linear-gradient(135deg,#0B8F3A,#21A038 60%,#2FBF7A)"><b>💳 Платежи</b><small>Сроки из квитанций · подписки по согласию</small></div>
+<div class="doc"><div class="ic">PDF</div><div><b style="font-size:12.5px">ЖКХ · ноябрь · 4 870,35 ₽</b><p>до 10.12.2026${d?' · напоминание 09.12':''}</p></div>${d?'<span class="ok">✓</span>':''}</div>
+<div class="doc"><div class="ic">PDF</div><div><b style="font-size:12.5px">Налог на имущество</b><p>до 01.12.2026 · оплачено</p></div><span class="ok">✓</span></div>
+${d?`<div class="card blue"><h4>Черновик платежа готов</h4><p>Реквизиты из квитанции · отправляете вы в СберБанк Онлайн · <span class="lnk">Открыть</span></p></div>`:`<div class="card"><p>Срок оплаты появится после вашего «да» в чате.</p></div>`}
+<div class="card"><h4>Подписки из выписки</h4><p>Только с вашего согласия · <span class="lnk">Разрешить</span></p></div>`,'Календарь')}
+function prepView(d){return frame(`<div class="back">‹ Календарь</div><h3 style="margin:6px 0">Педиатр · завтра 10:30</h3><p style="margin:0 0 8px;color:#8a93ad;font-size:12px">Поликлиника № 7 · каб. 214 · Маша</p>
+<div class="card"><h4>При себе (из записи)</h4><p>«полис ОМС, направление»</p></div>
+<div class="doc"><div class="ic">PDF</div><div><b style="font-size:12.5px">Полис ОМС · Маша</b><p>${d?'доступен без интернета':'в «Дети · Маша»'}</p></div>${d?'<span class="ok">⬇✓</span>':''}</div>
+<div class="doc"><div class="ic">PDF</div><div><b style="font-size:12.5px">Направление к педиатру</b><p>${d?'доступно без интернета':'в «Дети · Маша»'}</p></div>${d?'<span class="ok">⬇✓</span>':''}</div>
+${d?`<div class="card blue"><h4>Готово к визиту</h4><p>Напоминание завтра в 9:30 со ссылкой на документы</p></div>`:''}`,'Календарь')}
+function tripView(d){return frame(`<div class="back">‹ Мои пространства</div><div class="hero" style="background:linear-gradient(135deg,#1f6bff,#19D3B3)"><b>🚆 Казань · 19–21 декабря</b><small>${d?'Собрано · доступно без интернета':'Поездка ещё не собрана'}</small></div>
+<div class="doc"><div class="ic">PDF</div><div><b style="font-size:12.5px">Билет Москва — Казань</b><p>19.12 · 07:45 · вагон 5 · ОБРАЗЕЦ</p></div>${d?'<span class="ok">⬇✓</span>':''}</div>
+<div class="doc"><div class="ic">PDF</div><div><b style="font-size:12.5px">Бронь отеля</b><p>19–21.12 · заезд с 14:00</p></div>${d?'<span class="ok">⬇✓</span>':''}</div>
+<div class="doc"><div class="ic">PDF</div><div><b style="font-size:12.5px">Полис ВЗР</b><p>19–21.12 · ОБРАЗЕЦ</p></div>${d?'<span class="ok">⬇✓</span>':''}</div>
+${d?`<div class="card blue"><h4>Напоминание</h4><p>18.12 в 20:00 — взять паспорт</p></div>`:''}`,'Диск')}
 function renderWhy(s,done){
- document.getElementById('why').innerHTML=`<div class="num">Сценарий ${s.n} из 0${S.length}</div><h3 class="wt">${s.name}<span class="mos ${s.mos}">${{m:'MVP · Must',s:'Should',c:'Could'}[s.mos]}</span></h3><p class="ws">${s.sub}</p>
+ document.getElementById('why').innerHTML=`<div class="num">Сценарий ${s.n} из ${String(S.length).padStart(2,'0')}</div><h3 class="wt">${s.name}<span class="mos ${s.mos}">${{m:'MVP · Must',s:'Should',c:'Could',h:'Гипотеза · волна 2'}[s.mos]}</span></h3><p class="ws">${s.sub}</p>
  <h4>Что показало исследование</h4><div class="ev2">${s.ev.map(e=>`<span>${e[0]}</span><span>${e[1]}</span>`).join('')}</div>
- <h4>Концепт DELAI → v5</h4><div class="chg"><div><b>Было в концепте</b>${s.was}</div><div class="new"><b>Стало в v5</b>${s.now}</div></div>
+ <h4>${s.src==='muse'?'Идея Muse → «Дело»':'Концепт DELAI → v5'}</h4><div class="chg"><div><b>${s.src==='muse'?'Как у Muse':'Было в концепте'}</b>${s.was}</div><div class="new"><b>${s.src==='muse'?'Как в «Деле»':'Стало в v5'}</b>${s.now}</div></div>
  <div class="ctrl"><button onclick="step=0;render()">↺ Сначала</button><button onclick="go((cur+1)%S.length)">Следующий сценарий →</button></div>
- <p style="font-size:12.5px;color:#8497bc;margin-top:12px">${done?'Сценарий пройден. Приложение показывает результат.':'Нажимайте синие кнопки в чате.'}</p>`}
+ <p style="font-size:12.5px;color:#8497bc;margin-top:12px">${done?'Сценарий пройден. Приложение показывает результат.':'Нажимайте зелёные кнопки в чате.'}</p>`}
 renderNav();render();
-document.getElementById('cases').innerHTML=S.map(s=>`<article class="case"><div class="ch"><span class="cn">${s.n}</span><b>${s.name}</b><span class="mos ${s.mos}">${{m:'Must',s:'Should',c:'Could'}[s.mos]}</span></div><p class="cs">${s.sub}</p><div class="was"><small>Было в концепте</small>${s.was}</div><div class="now"><small>Стало в v5</small>${s.now}</div><div class="evs">${s.ev.slice(0,2).map(e=>`<span>${e[0]}</span><b>${e[1]}</b>`).join('')}</div><button class="try" onclick="go(${S.indexOf(s)});document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Открыть сценарий →</button></article>`).join('');
+document.getElementById('cases').innerHTML=S.map(s=>`<article class="case"><div class="ch"><span class="cn">${s.n}</span><b>${s.name}</b><span class="mos ${s.mos}">${{m:'Must',s:'Should',c:'Could',h:'Гипотеза'}[s.mos]}</span></div><p class="cs">${s.sub}</p><div class="was"><small>${s.src==='muse'?'Как у Muse':'Было в концепте'}</small>${s.was}</div><div class="now"><small>${s.src==='muse'?'Как в «Деле»':'Стало в v5'}</small>${s.now}</div><div class="evs">${s.ev.slice(0,2).map(e=>`<span>${e[0]}</span><b>${e[1]}</b>`).join('')}</div><button class="try" onclick="go(${S.indexOf(s)});document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Открыть сценарий →</button></article>`).join('');
 let auto=null;
 
 }
