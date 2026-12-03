@@ -208,6 +208,20 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.06;letter-spacing:-.03em;margi
 .chat.app{background:linear-gradient(180deg,#F1FAF3,#E6F6EA)}
 .chat.app .msg.me{background:#21A038;color:#fff}
 .chat.app .msg.me .t{color:rgba(255,255,255,.8)}
+
+.mini.max{--acc:#5a5cff}.mini.tg{--acc:#2a9ae0}
+.mini .status{background:#fff;color:#10142f}
+.mah{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 14px 9px;background:#fff;border-bottom:1px solid #e6e9f2;font-size:12.5px}
+.mah b{text-align:center;font-size:14px;line-height:1.15;color:#10142f}.mah small{display:block;font-weight:500;font-size:10.5px;color:#8a93ad}
+.mah .x,.mah .dots{color:var(--acc);font-weight:600;min-width:62px}.mah .dots{text-align:right;font-size:18px}
+.mini.max .mah{background:linear-gradient(90deg,#f3f1ff,#fff)}.mini.tg .mah{background:linear-gradient(90deg,#eef7fd,#fff)}
+.mini .app{background:#F5F6FA}.mini.tg .app{background:#EFF4F9}
+.mini .app>.apph h2{color:#10142f}
+.mini .card.blue{background:color-mix(in srgb,var(--acc) 9%,#fff);border-color:color-mix(in srgb,var(--acc) 28%,#fff)}
+.mini .ev{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,#fff)}
+.mab{flex:none;padding:8px 14px 20px;background:#fff;border-top:1px solid #e6e9f2}
+.mabtn{background:var(--acc);color:#fff;text-align:center;border-radius:12px;padding:10px;font-weight:700;font-size:13px}
+.mini.max .mabtn{background:linear-gradient(90deg,#3b6cff,#8a4dff)}
 .phl{display:flex;justify-content:center;margin-bottom:10px}
 .phl span{font-size:12.5px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--glass)}
 
@@ -217,7 +231,7 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.06;letter-spacing:-.03em;margi
 <div class="tabs" id="nav"></div>
 <div class="stage">
  <div><div class="phl"><span id="lblL">Мессенджер</span></div><div class="phone"><div class="screen" id="chatScreen"></div></div><div class="cap" id="capL">MAX · DELAI</div></div>
- <div><div class="phl"><span>Приложение</span></div><div class="phone"><div class="screen sb" id="appScreen"></div></div><div class="cap">Единое приложение DELAI · Почта · Диск · Поиск · Календарь</div></div>
+ <div><div class="phl"><span id="lblR">Приложение</span></div><div class="phone"><div class="screen sb" id="appScreen"></div></div><div class="cap" id="capR">Единое приложение DELAI · Почта · Диск · Поиск · Календарь</div></div>
  <aside class="why" id="why"></aside>
 </div>
 <p class="sub" style="margin-top:18px;font-size:13px">Все персональные данные и документы вымышленные и помечены «ОБРАЗЕЦ»; ничего никуда не отправляется.</p>
@@ -465,8 +479,14 @@ function render(){
  <div class="chat ${ch}" id="chat">${s.chat.slice(0,shown).map((m,i)=>chatMsg(m,i,i===lastBtn&&s.chat[i].btns)).join('')}</div>
  <div class="compose"><span>📎</span><div>Сообщение…</div><span>🎙</span></div>`;
  const c=document.getElementById('chat');c.scrollTop=c.scrollHeight;
- const done=shown>=s.chat.length; document.getElementById('appScreen').className='screen sb';
- document.getElementById('appScreen').innerHTML=APP[s.app[done?1:0]]();
+ const done=shown>=s.chat.length; const A=document.getElementById('appScreen'); A.className=ch==='app'?'screen sb':'screen mini '+ch;
+ A.innerHTML=APP[s.app[done?1:0]]();
+ const nm=ch==='max'?'MAX':'Telegram';
+ document.getElementById('lblR').textContent=ch==='app'?'Приложение':'Мини-приложение в '+nm;
+ document.getElementById('capR').textContent=ch==='app'?'Единое приложение DELAI · Почта · Диск · Поиск · Календарь':'Мини-приложение DELAI в '+nm+' · без установки';
+ if(ch!=='app'){const isl=A.querySelector('.island');if(isl)isl.insertAdjacentHTML('afterend',`<div class="mah"><span class="x">✕ Закрыть</span><b>DELAI<small>мини-приложение · ${nm}</small></b><span class="dots">⋯</span></div>`);
+  const tb=A.querySelector('.tabbar');if(tb)tb.outerHTML=`<div class="mab"><div class="mabtn">Открыть в приложении Сбера ↗</div></div>`;
+  const t=A.querySelector('.toast');if(t)t.textContent='Открыто в мини-приложении '+nm;}
  renderWhy(s,done);
 }
 function act(j){const s=S[cur];if(j===0)step++;else{step=99}render()}
